@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <!-- La fuente no bloquea la carga: sin internet, el sitio usa la tipografía del sistema. -->
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=2">
 </head>
 <body>
   <a class="saltar" href="#contenido">Ir al contenido</a>
@@ -266,7 +266,7 @@
             <p class="respuesta-error" id="resp-error" hidden>Corrige los datos marcados para calcular el riesgo.</p>
             <div class="resp-cuerpo">
               <p class="resp-rotulo">Probabilidad de abandono</p>
-              <p class="resp-prob" aria-hidden="true"><span id="resp-num">—</span> %</p>
+              <p class="resp-prob" aria-hidden="true"><span id="resp-num">—</span><span class="resp-unidad"> %</span></p>
               <p class="resp-delta" id="resp-delta" aria-hidden="true"></p>
               <p class="sr-only" id="resp-anuncio" aria-live="polite"></p>
               <div class="medidor" id="medidor" aria-hidden="true"></div>
@@ -333,6 +333,6 @@
 
   <script src="assets/datos.js"></script>
   <script src="predict.js"></script>
-  <script src="app.js"></script>
+  <script src="app.js?v=2"></script>
 </body>
 </html>
