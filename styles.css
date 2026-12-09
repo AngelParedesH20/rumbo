@@ -46,9 +46,9 @@ p { margin: .5rem 0 .9rem; }
 /* ---------------------------------------------------------------- barra */
 .barra { position: sticky; top: 0; z-index: 50; background: rgba(255, 255, 255, .94); backdrop-filter: saturate(1.4) blur(8px); border-bottom: 1px solid var(--linea); }
 .barra-in { max-width: var(--ancho); margin: 0 auto; padding: 0 1.25rem; display: flex; align-items: center; gap: 1.5rem; height: 60px; }
-.marca { display: flex; align-items: center; gap: .5rem; font-weight: 700; font-size: 1.12rem; color: var(--tinta); text-decoration: none; letter-spacing: -.01em; }
+.marca { flex-shrink: 0; display: flex; align-items: center; gap: .5rem; font-weight: 700; font-size: 1.12rem; color: var(--tinta); text-decoration: none; letter-spacing: -.01em; }
 .marca svg { width: 26px; height: 26px; color: var(--azul); }
-.barra nav { overflow-x: auto; scrollbar-width: none; }
+.barra nav { min-width: 0; flex: 1 1 auto; overflow-x: auto; scrollbar-width: none; }
 .barra nav::-webkit-scrollbar { display: none; }
 .menu { list-style: none; display: flex; gap: .15rem; margin: 0; padding: 0; white-space: nowrap; }
 .menu a { display: block; padding: .4rem .65rem; border-radius: 8px; color: var(--tinta-2); text-decoration: none; font-size: .92rem; }
@@ -236,6 +236,7 @@ p { margin: .5rem 0 .9rem; }
 @media (max-width: 920px) {
   .cifras { grid-template-columns: repeat(2, 1fr); }
   .dos-col, .experimento, .transformaciones { grid-template-columns: 1fr; gap: 1rem; }
+  .dos-col > *, .experimento > *, .transformaciones > *, .resultado-principal > * { min-width: 0; }
   .casos { grid-template-columns: 1fr; }
   .respuesta { position: static; }
   .resultado-principal { grid-template-columns: 1fr; gap: 1rem; }
