@@ -1,0 +1,162 @@
+{
+  "nota": "Única evaluación en la partición de prueba. Nada se ajustó después de ver estos resultados.",
+  "estudiantes_prueba": 664,
+  "abandono_real_pct": 32.07831325301205,
+  "u1": 0.27,
+  "u2": 0.5,
+  "modelo": {
+    "vp": 180,
+    "fn": 33,
+    "fp": 74,
+    "vn": 377,
+    "recall": 0.8450704225352113,
+    "precision": 0.7086614173228346,
+    "f1": 0.7708779443254818,
+    "exactitud": 0.838855421686747,
+    "marcados_pct": 38.25301204819277,
+    "auc": 0.901366811363376
+  },
+  "referencia": {
+    "vp": 124,
+    "fn": 89,
+    "fp": 30,
+    "vn": 421,
+    "recall": 0.5821596244131455,
+    "precision": 0.8051948051948052,
+    "f1": 0.6757493188010899,
+    "exactitud": 0.8207831325301205,
+    "marcados_pct": 23.19277108433735
+  },
+  "criterio": {
+    "recall_modelo": 0.8450704225352113,
+    "recall_minimo": 0.75,
+    "cumple_recall": true,
+    "f1_modelo": 0.7708779443254818,
+    "f1_referencia": 0.6757493188010899,
+    "cumple_f1": true,
+    "cumple": true
+  },
+  "niveles": [
+    {
+      "nivel": "Seguimiento regular",
+      "estudiantes": 410,
+      "pct": 61.74698795180723,
+      "abandonos": 33,
+      "abandono_real_pct": 8.048780487804878
+    },
+    {
+      "nivel": "Tutoría preventiva",
+      "estudiantes": 93,
+      "pct": 14.006024096385541,
+      "abandonos": 45,
+      "abandono_real_pct": 48.38709677419355
+    },
+    {
+      "nivel": "Intervención prioritaria",
+      "estudiantes": 161,
+      "pct": 24.246987951807228,
+      "abandonos": 135,
+      "abandono_real_pct": 83.85093167701864
+    }
+  ],
+  "calibracion": [
+    {
+      "desde": 0,
+      "hasta": 0.1,
+      "estudiantes": 201,
+      "prob_media_pct": 6.204134224981819,
+      "abandono_real_pct": 4.477611940298507
+    },
+    {
+      "desde": 0.1,
+      "hasta": 0.3,
+      "estudiantes": 223,
+      "prob_media_pct": 16.252514680489945,
+      "abandono_real_pct": 14.349775784753364
+    },
+    {
+      "desde": 0.3,
+      "hasta": 0.5,
+      "estudiantes": 79,
+      "prob_media_pct": 36.11192365219776,
+      "abandono_real_pct": 46.835443037974684
+    },
+    {
+      "desde": 0.5,
+      "hasta": 0.7,
+      "estudiantes": 30,
+      "prob_media_pct": 59.65350189333575,
+      "abandono_real_pct": 53.333333333333336
+    },
+    {
+      "desde": 0.7,
+      "hasta": 0.9,
+      "estudiantes": 49,
+      "prob_media_pct": 80.96757096852596,
+      "abandono_real_pct": 81.63265306122449
+    },
+    {
+      "desde": 0.9,
+      "hasta": 1.0,
+      "estudiantes": 82,
+      "prob_media_pct": 95.45202842064202,
+      "abandono_real_pct": 96.34146341463415
+    }
+  ],
+  "equidad_genero": [
+    {
+      "grupo": "Mujeres",
+      "estudiantes": 421,
+      "abandono_real_pct": 23.75296912114014,
+      "recall": 0.82,
+      "precision": 0.6456692913385826,
+      "marcados_pct": 30.16627078384798
+    },
+    {
+      "grupo": "Hombres",
+      "estudiantes": 243,
+      "abandono_real_pct": 46.50205761316872,
+      "recall": 0.8672566371681416,
+      "precision": 0.7716535433070866,
+      "marcados_pct": 52.2633744855967
+    }
+  ],
+  "pruebas": [
+    {
+      "prueba": "Se usan exactamente las particiones de la fase 2",
+      "ok": true,
+      "detalle": "huella 6eecbd17e3f6…"
+    },
+    {
+      "prueba": "El modelo cargado es el de la fase 3 (mismos umbrales e intercepto)",
+      "ok": true,
+      "detalle": "u₁ = 0,27, u₂ = 0,50"
+    },
+    {
+      "prueba": "La matriz de confusión suma los 664 estudiantes de prueba",
+      "ok": true,
+      "detalle": "180 + 33 + 74 + 377 = 664"
+    },
+    {
+      "prueba": "El recall calculado a mano coincide con scikit-learn",
+      "ok": true,
+      "detalle": "180 / 213"
+    },
+    {
+      "prueba": "La precisión calculada a mano coincide con scikit-learn",
+      "ok": true,
+      "detalle": "180 / 254"
+    },
+    {
+      "prueba": "Todas las probabilidades están entre 0 y 1",
+      "ok": true,
+      "detalle": "mín 0,008, máx 0,996"
+    },
+    {
+      "prueba": "Cada estudiante de prueba queda en exactamente un nivel",
+      "ok": true,
+      "detalle": "410 + 93 + 161 = 664"
+    }
+  ],
+  "pruebas_ok": true
+}

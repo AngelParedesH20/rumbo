@@ -1,0 +1,325 @@
+{
+  "reglas": "docs/REGLAS_FASE2.md (fijadas el 08/12/2026 22:14)",
+  "semilla": 42,
+  "abandono_global_pct": 32.1,
+  "particiones": {
+    "entrenamiento": {
+      "filas": 3096,
+      "pct_filas": 70.0,
+      "abandonos": 995,
+      "pct_abandono": 32.1
+    },
+    "validacion": {
+      "filas": 664,
+      "pct_filas": 15.0,
+      "abandonos": 213,
+      "pct_abandono": 32.1
+    },
+    "prueba": {
+      "filas": 664,
+      "pct_filas": 15.0,
+      "abandonos": 213,
+      "pct_abandono": 32.1
+    }
+  },
+  "huella_particiones": "6eecbd17e3f62a7ec5de92c00153902456070984416a07e280cf13e5efd70e57",
+  "fuga": [
+    {
+      "variable": "Tuition fees up to date",
+      "nombre": "Matrícula al día",
+      "grupo_riesgo": "Matrícula NO al día",
+      "estudiantes_grupo": 363,
+      "pct_grupo": 11.7,
+      "abandono_grupo": 87.1,
+      "abandono_resto": 24.8,
+      "fuga": false,
+      "decision": "Se conserva"
+    },
+    {
+      "variable": "Debtor",
+      "nombre": "Deudor",
+      "grupo_riesgo": "Deudor = sí",
+      "estudiantes_grupo": 364,
+      "pct_grupo": 11.8,
+      "abandono_grupo": 63.5,
+      "abandono_resto": 28.0,
+      "fuga": false,
+      "decision": "Se conserva"
+    }
+  ],
+  "candidatas": [
+    {
+      "variable": "Application order",
+      "nombre": "Orden de preferencia de la carrera",
+      "auc": 0.4604,
+      "separacion": 0.5396,
+      "sentido": "más alto → menos abandono",
+      "obligatoria": false,
+      "decision": "Descartada",
+      "motivo": "Separa poco: 0,540 < 0,55"
+    },
+    {
+      "variable": "Daytime/evening attendance",
+      "nombre": "Turno",
+      "auc": 0.4748,
+      "separacion": 0.5252,
+      "sentido": "más alto → menos abandono",
+      "obligatoria": false,
+      "decision": "Descartada",
+      "motivo": "Separa poco: 0,525 < 0,55"
+    },
+    {
+      "variable": "Previous qualification (grade)",
+      "nombre": "Nota de la formación previa",
+      "auc": 0.4532,
+      "separacion": 0.5468,
+      "sentido": "más alto → menos abandono",
+      "obligatoria": false,
+      "decision": "Descartada",
+      "motivo": "Separa poco: 0,547 < 0,55"
+    },
+    {
+      "variable": "Admission grade",
+      "nombre": "Nota de admisión",
+      "auc": 0.4378,
+      "separacion": 0.5622,
+      "sentido": "más alto → menos abandono",
+      "obligatoria": false,
+      "decision": "Seleccionada",
+      "motivo": "Separa: 0,562"
+    },
+    {
+      "variable": "Debtor",
+      "nombre": "Deudor",
+      "auc": 0.5844,
+      "separacion": 0.5844,
+      "sentido": "más alto → más abandono",
+      "obligatoria": false,
+      "decision": "Seleccionada",
+      "motivo": "Separa: 0,584"
+    },
+    {
+      "variable": "Tuition fees up to date",
+      "nombre": "Matrícula al día",
+      "auc": 0.3524,
+      "separacion": 0.6476,
+      "sentido": "más alto → menos abandono",
+      "obligatoria": false,
+      "decision": "Seleccionada",
+      "motivo": "Separa: 0,648"
+    },
+    {
+      "variable": "Scholarship holder",
+      "nombre": "Becado",
+      "auc": 0.384,
+      "separacion": 0.616,
+      "sentido": "más alto → menos abandono",
+      "obligatoria": false,
+      "decision": "Seleccionada",
+      "motivo": "Separa: 0,616"
+    },
+    {
+      "variable": "Curricular units 1st sem (credited)",
+      "nombre": "Materias convalidadas (1.er sem.)",
+      "auc": 0.4953,
+      "separacion": 0.5047,
+      "sentido": "más alto → menos abandono",
+      "obligatoria": false,
+      "decision": "Descartada",
+      "motivo": "Separa poco: 0,505 < 0,55"
+    },
+    {
+      "variable": "Curricular units 1st sem (enrolled)",
+      "nombre": "Materias inscritas (1.er sem.)",
+      "auc": 0.3972,
+      "separacion": 0.6028,
+      "sentido": "más alto → menos abandono",
+      "obligatoria": true,
+      "decision": "Seleccionada",
+      "motivo": "Separa: 0,603"
+    },
+    {
+      "variable": "Curricular units 1st sem (evaluations)",
+      "nombre": "Evaluaciones rendidas (1.er sem.)",
+      "auc": 0.4755,
+      "separacion": 0.5245,
+      "sentido": "más alto → menos abandono",
+      "obligatoria": false,
+      "decision": "Descartada",
+      "motivo": "Separa poco: 0,524 < 0,55"
+    },
+    {
+      "variable": "Curricular units 1st sem (approved)",
+      "nombre": "Materias aprobadas (1.er sem.)",
+      "auc": 0.188,
+      "separacion": 0.812,
+      "sentido": "más alto → menos abandono",
+      "obligatoria": true,
+      "decision": "Seleccionada",
+      "motivo": "Separa: 0,812"
+    },
+    {
+      "variable": "Curricular units 1st sem (grade)",
+      "nombre": "Promedio de notas (1.er sem.)",
+      "auc": 0.2333,
+      "separacion": 0.7667,
+      "sentido": "más alto → menos abandono",
+      "obligatoria": false,
+      "decision": "Seleccionada",
+      "motivo": "Separa: 0,767"
+    },
+    {
+      "variable": "Curricular units 1st sem (without evaluations)",
+      "nombre": "Materias sin evaluar (1.er sem.)",
+      "auc": 0.5158,
+      "separacion": 0.5158,
+      "sentido": "más alto → más abandono",
+      "obligatoria": false,
+      "decision": "Descartada",
+      "motivo": "Separa poco: 0,516 < 0,55"
+    }
+  ],
+  "pares_correlacion_alta": [],
+  "seleccionadas": [
+    "Admission grade",
+    "Debtor",
+    "Tuition fees up to date",
+    "Scholarship holder",
+    "Curricular units 1st sem (enrolled)",
+    "Curricular units 1st sem (approved)",
+    "Curricular units 1st sem (grade)"
+  ],
+  "variables_finales": [
+    {
+      "variable": "Admission grade",
+      "nombre": "Nota de admisión",
+      "media_ent": 127.13788759689923,
+      "desv_ent": 14.484583332746677,
+      "min_ent": 95.0,
+      "max_ent": 190.0,
+      "binaria": false
+    },
+    {
+      "variable": "Debtor",
+      "nombre": "Deudor",
+      "media_ent": 0.11757105943152454,
+      "desv_ent": 0.32209952718945967,
+      "min_ent": 0.0,
+      "max_ent": 1.0,
+      "binaria": true
+    },
+    {
+      "variable": "Tuition fees up to date",
+      "nombre": "Matrícula al día",
+      "media_ent": 0.8827519379844961,
+      "desv_ent": 0.3217156414741323,
+      "min_ent": 0.0,
+      "max_ent": 1.0,
+      "binaria": true
+    },
+    {
+      "variable": "Scholarship holder",
+      "nombre": "Becado",
+      "media_ent": 0.25193798449612403,
+      "desv_ent": 0.43412583021994305,
+      "min_ent": 0.0,
+      "max_ent": 1.0,
+      "binaria": true
+    },
+    {
+      "variable": "Curricular units 1st sem (enrolled)",
+      "nombre": "Materias inscritas (1.er sem.)",
+      "media_ent": 6.250322997416021,
+      "desv_ent": 2.440572728789265,
+      "min_ent": 0.0,
+      "max_ent": 26.0,
+      "binaria": false
+    },
+    {
+      "variable": "Curricular units 1st sem (approved)",
+      "nombre": "Materias aprobadas (1.er sem.)",
+      "media_ent": 4.6773255813953485,
+      "desv_ent": 3.058677253744757,
+      "min_ent": 0.0,
+      "max_ent": 26.0,
+      "binaria": false
+    },
+    {
+      "variable": "Curricular units 1st sem (grade)",
+      "nombre": "Promedio de notas (1.er sem.)",
+      "media_ent": 10.592782059108528,
+      "desv_ent": 4.8907427980762535,
+      "min_ent": 0.0,
+      "max_ent": 18.0,
+      "binaria": false
+    }
+  ],
+  "faltantes": {
+    "entrenamiento": 0,
+    "validacion": 0,
+    "prueba": 0
+  },
+  "pruebas": [
+    {
+      "prueba": "Las tres particiones no comparten estudiantes",
+      "ok": true,
+      "detalle": "0 estudiantes compartidos"
+    },
+    {
+      "prueba": "Entre las tres cubren los 4.424 estudiantes",
+      "ok": true,
+      "detalle": "3096 + 664 + 664 = 4424"
+    },
+    {
+      "prueba": "La proporción de abandono es la misma en las tres partes (±1 punto)",
+      "ok": true,
+      "detalle": "entrenamiento: 32,1 % · validacion: 32,1 % · prueba: 32,1 %"
+    },
+    {
+      "prueba": "Con la misma semilla se obtienen exactamente las mismas particiones",
+      "ok": true,
+      "detalle": "huella 6eecbd17e3f6…"
+    },
+    {
+      "prueba": "El objetivo (Target) no está entre las variables de entrada",
+      "ok": true,
+      "detalle": "no está"
+    },
+    {
+      "prueba": "Ninguna variable del 2.º semestre está entre las entradas",
+      "ok": true,
+      "detalle": "0 variables del 2.º semestre"
+    },
+    {
+      "prueba": "Todas las entradas son candidatas de la fase 1 (ningún atributo sensible ni excluido)",
+      "ok": true,
+      "detalle": "7 de 13 candidatas"
+    },
+    {
+      "prueba": "Número de variables entre 2 y 10 (formulario usable)",
+      "ok": true,
+      "detalle": "7 variables"
+    },
+    {
+      "prueba": "No hay faltantes en ninguna partición",
+      "ok": true,
+      "detalle": "entrenamiento: 0 · validacion: 0 · prueba: 0"
+    },
+    {
+      "prueba": "El escalador usa la media y la desviación de entrenamiento",
+      "ok": true,
+      "detalle": "coinciden"
+    },
+    {
+      "prueba": "Tras escalar, entrenamiento queda con media 0 y desviación 1",
+      "ok": true,
+      "detalle": "máx |media| = 5.7e-16"
+    }
+  ],
+  "pruebas_ok": true,
+  "versiones": {
+    "scikit_learn": "1.9.1",
+    "pandas": "3.1.2",
+    "numpy": "2.5.5"
+  }
+}

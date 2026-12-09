@@ -1,0 +1,169 @@
+{
+  "archivo": "data/raw/data.csv",
+  "sha256": "a1b1a6531bbb93a5c7fdf0093b47172776652a4ffb12342fb79655c85b74801b",
+  "bytes": 495642,
+  "filas": 4424,
+  "columnas": 37,
+  "entradas_originales": 36,
+  "faltantes": 0,
+  "duplicados": 0,
+  "clases": {
+    "Dropout": {
+      "n": 1421,
+      "pct": 32.1
+    },
+    "Enrolled": {
+      "n": 794,
+      "pct": 17.9
+    },
+    "Graduate": {
+      "n": 2209,
+      "pct": 49.9
+    }
+  },
+  "objetivo_binario": {
+    "abandono_1": {
+      "n": 1421,
+      "pct": 32.1
+    },
+    "no_abandono_0": {
+      "n": 3003,
+      "pct": 67.9
+    }
+  },
+  "sin_materias_inscritas_1er_sem": 180,
+  "variables_candidatas": [
+    "Application order",
+    "Daytime/evening attendance",
+    "Previous qualification (grade)",
+    "Admission grade",
+    "Debtor",
+    "Tuition fees up to date",
+    "Scholarship holder",
+    "Curricular units 1st sem (credited)",
+    "Curricular units 1st sem (enrolled)",
+    "Curricular units 1st sem (evaluations)",
+    "Curricular units 1st sem (approved)",
+    "Curricular units 1st sem (grade)",
+    "Curricular units 1st sem (without evaluations)"
+  ],
+  "n_candidatas": 13,
+  "n_excluidas": 23,
+  "pruebas": [
+    {
+      "prueba": "El archivo tiene 4.424 filas (lo que indica la ficha de UCI)",
+      "ok": true,
+      "detalle": "4.424 filas"
+    },
+    {
+      "prueba": "El archivo tiene 37 columnas: 36 entradas + objetivo",
+      "ok": true,
+      "detalle": "37 columnas"
+    },
+    {
+      "prueba": "Las columnas coinciden exactamente con el diccionario",
+      "ok": true,
+      "detalle": "orden y nombres idénticos"
+    },
+    {
+      "prueba": "No hay valores faltantes",
+      "ok": true,
+      "detalle": "0 faltantes"
+    },
+    {
+      "prueba": "No hay filas duplicadas",
+      "ok": true,
+      "detalle": "0 duplicadas"
+    },
+    {
+      "prueba": "El objetivo tiene exactamente las 3 clases documentadas",
+      "ok": true,
+      "detalle": "Dropout, Enrolled, Graduate"
+    },
+    {
+      "prueba": "'Daytime/evening attendance' solo toma valores 0 y 1",
+      "ok": true,
+      "detalle": "[0, 1]"
+    },
+    {
+      "prueba": "'Displaced' solo toma valores 0 y 1",
+      "ok": true,
+      "detalle": "[0, 1]"
+    },
+    {
+      "prueba": "'Educational special needs' solo toma valores 0 y 1",
+      "ok": true,
+      "detalle": "[0, 1]"
+    },
+    {
+      "prueba": "'Debtor' solo toma valores 0 y 1",
+      "ok": true,
+      "detalle": "[0, 1]"
+    },
+    {
+      "prueba": "'Tuition fees up to date' solo toma valores 0 y 1",
+      "ok": true,
+      "detalle": "[0, 1]"
+    },
+    {
+      "prueba": "'Gender' solo toma valores 0 y 1",
+      "ok": true,
+      "detalle": "[0, 1]"
+    },
+    {
+      "prueba": "'Scholarship holder' solo toma valores 0 y 1",
+      "ok": true,
+      "detalle": "[0, 1]"
+    },
+    {
+      "prueba": "'International' solo toma valores 0 y 1",
+      "ok": true,
+      "detalle": "[0, 1]"
+    },
+    {
+      "prueba": "'Previous qualification (grade)' está dentro de su rango documentado [0, 200]",
+      "ok": true,
+      "detalle": "mín 95, máx 190"
+    },
+    {
+      "prueba": "'Admission grade' está dentro de su rango documentado [0, 200]",
+      "ok": true,
+      "detalle": "mín 95, máx 190"
+    },
+    {
+      "prueba": "'Curricular units 1st sem (grade)' está dentro de su rango documentado [0, 20]",
+      "ok": true,
+      "detalle": "mín 0, máx 18,875"
+    },
+    {
+      "prueba": "'Curricular units 2nd sem (grade)' está dentro de su rango documentado [0, 20]",
+      "ok": true,
+      "detalle": "mín 0, máx 18,5714"
+    },
+    {
+      "prueba": "'Application order' está dentro de su rango documentado [0, 9]",
+      "ok": true,
+      "detalle": "mín 0, máx 9"
+    },
+    {
+      "prueba": "Nadie aprueba más materias de las que inscribió en el 1.er semestre",
+      "ok": true,
+      "detalle": "0 casos"
+    },
+    {
+      "prueba": "Quien aprobó alguna materia tiene promedio mayor que 0",
+      "ok": true,
+      "detalle": "0 casos"
+    },
+    {
+      "prueba": "Los 3 indicadores económicos forman pocas combinaciones (≤ 20): son contexto compartido, no datos del estudiante",
+      "ok": true,
+      "detalle": "10 combinaciones"
+    }
+  ],
+  "pruebas_ok": true,
+  "versiones": {
+    "pandas": "3.1.2",
+    "matplotlib": "3.11.2"
+  }
+}

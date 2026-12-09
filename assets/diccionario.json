@@ -1,0 +1,335 @@
+[
+  {
+    "variable": "Marital Status",
+    "nombre": "Estado civil",
+    "significado": "1 soltero, 2 casado, 3 viudo, 4 divorciado, 5 unión de hecho, 6 separado legalmente",
+    "rango_observado": "1 a 6",
+    "valores_distintos": 6,
+    "uso": "Excluida: atributo sensible (no se decide el apoyo según quién es la persona)",
+    "grupo": "excluida"
+  },
+  {
+    "variable": "Application mode",
+    "nombre": "Modalidad de ingreso",
+    "significado": "Vía de admisión del sistema portugués (18 códigos: 1.ª fase general, mayores de 23 años, estudiante internacional, traslado, etc.)",
+    "rango_observado": "1 a 57",
+    "valores_distintos": 18,
+    "uso": "Excluida: códigos propios del sistema portugués que incluyen categorías por edad y nacionalidad (atributos sensibles indirectos)",
+    "grupo": "excluida"
+  },
+  {
+    "variable": "Application order",
+    "nombre": "Orden de preferencia de la carrera",
+    "significado": "Lugar que ocupaba la carrera en la postulación (0 = primera opción, 9 = última)",
+    "rango_observado": "0 a 9",
+    "valores_distintos": 8,
+    "uso": "Candidata",
+    "grupo": "candidata"
+  },
+  {
+    "variable": "Course",
+    "nombre": "Carrera",
+    "significado": "17 carreras de la institución (Enfermería, Gestión, Ingeniería Informática, Turismo, etc.)",
+    "rango_observado": "33 a 9991",
+    "valores_distintos": 17,
+    "uso": "Excluida: carreras de una institución concreta de Portugal; el modelo no serviría para otras carreras",
+    "grupo": "excluida"
+  },
+  {
+    "variable": "Daytime/evening attendance",
+    "nombre": "Turno",
+    "significado": "1 = diurno, 0 = nocturno",
+    "rango_observado": "0 o 1",
+    "valores_distintos": 2,
+    "uso": "Candidata",
+    "grupo": "candidata"
+  },
+  {
+    "variable": "Previous qualification",
+    "nombre": "Formación previa",
+    "significado": "Nivel de estudios previos (17 códigos del sistema educativo portugués)",
+    "rango_observado": "1 a 43",
+    "valores_distintos": 17,
+    "uso": "Excluida: códigos del sistema portugués; la nota de la formación previa ya resume el rendimiento anterior",
+    "grupo": "excluida"
+  },
+  {
+    "variable": "Previous qualification (grade)",
+    "nombre": "Nota de la formación previa",
+    "significado": "Nota de los estudios previos (0 a 200)",
+    "rango_observado": "95 a 190",
+    "valores_distintos": 101,
+    "uso": "Candidata",
+    "grupo": "candidata"
+  },
+  {
+    "variable": "Nacionality",
+    "nombre": "Nacionalidad",
+    "significado": "21 códigos de país (portuguesa, brasileña, angoleña, etc.)",
+    "rango_observado": "1 a 109",
+    "valores_distintos": 21,
+    "uso": "Excluida: atributo sensible (no se decide el apoyo según quién es la persona)",
+    "grupo": "excluida"
+  },
+  {
+    "variable": "Mother's qualification",
+    "nombre": "Nivel educativo de la madre",
+    "significado": "Nivel de estudios de la madre (29 códigos)",
+    "rango_observado": "1 a 44",
+    "valores_distintos": 29,
+    "uso": "Excluida: atributo sensible (no se decide el apoyo según quién es la persona)",
+    "grupo": "excluida"
+  },
+  {
+    "variable": "Father's qualification",
+    "nombre": "Nivel educativo del padre",
+    "significado": "Nivel de estudios del padre (34 códigos)",
+    "rango_observado": "1 a 44",
+    "valores_distintos": 34,
+    "uso": "Excluida: atributo sensible (no se decide el apoyo según quién es la persona)",
+    "grupo": "excluida"
+  },
+  {
+    "variable": "Mother's occupation",
+    "nombre": "Ocupación de la madre",
+    "significado": "Ocupación de la madre (32 códigos)",
+    "rango_observado": "0 a 194",
+    "valores_distintos": 32,
+    "uso": "Excluida: atributo sensible (no se decide el apoyo según quién es la persona)",
+    "grupo": "excluida"
+  },
+  {
+    "variable": "Father's occupation",
+    "nombre": "Ocupación del padre",
+    "significado": "Ocupación del padre (46 códigos)",
+    "rango_observado": "0 a 195",
+    "valores_distintos": 46,
+    "uso": "Excluida: atributo sensible (no se decide el apoyo según quién es la persona)",
+    "grupo": "excluida"
+  },
+  {
+    "variable": "Admission grade",
+    "nombre": "Nota de admisión",
+    "significado": "Nota de ingreso a la carrera (0 a 200)",
+    "rango_observado": "95 a 190",
+    "valores_distintos": 620,
+    "uso": "Candidata",
+    "grupo": "candidata"
+  },
+  {
+    "variable": "Displaced",
+    "nombre": "Desplazado",
+    "significado": "1 = sí, 0 = no. La ficha de UCI no explica qué significa",
+    "rango_observado": "0 o 1",
+    "valores_distintos": 2,
+    "uso": "Excluida: su significado no está documentado; no podríamos explicarla ni derivar una acción",
+    "grupo": "excluida"
+  },
+  {
+    "variable": "Educational special needs",
+    "nombre": "Necesidades educativas especiales",
+    "significado": "1 = sí, 0 = no",
+    "rango_observado": "0 o 1",
+    "valores_distintos": 2,
+    "uso": "Excluida: atributo sensible (salud o discapacidad)",
+    "grupo": "excluida"
+  },
+  {
+    "variable": "Debtor",
+    "nombre": "Deudor",
+    "significado": "Tiene deudas (1 = sí, 0 = no)",
+    "rango_observado": "0 o 1",
+    "valores_distintos": 2,
+    "uso": "Candidata",
+    "grupo": "candidata"
+  },
+  {
+    "variable": "Tuition fees up to date",
+    "nombre": "Matrícula al día",
+    "significado": "Pagos de matrícula al día (1 = sí, 0 = no)",
+    "rango_observado": "0 o 1",
+    "valores_distintos": 2,
+    "uso": "Candidata (en la fase 2 se revisa si funciona como fuga de información)",
+    "grupo": "candidata"
+  },
+  {
+    "variable": "Gender",
+    "nombre": "Género",
+    "significado": "1 = masculino, 0 = femenino",
+    "rango_observado": "0 o 1",
+    "valores_distintos": 2,
+    "uso": "Excluida: atributo sensible (no se decide el apoyo según quién es la persona)",
+    "grupo": "excluida"
+  },
+  {
+    "variable": "Scholarship holder",
+    "nombre": "Becado",
+    "significado": "1 = sí, 0 = no",
+    "rango_observado": "0 o 1",
+    "valores_distintos": 2,
+    "uso": "Candidata",
+    "grupo": "candidata"
+  },
+  {
+    "variable": "Age at enrollment",
+    "nombre": "Edad al matricularse",
+    "significado": "Edad en años al ingresar (la ficha la marca como dato demográfico)",
+    "rango_observado": "17 a 70",
+    "valores_distintos": 46,
+    "uso": "Excluida: atributo sensible (no se decide el apoyo según quién es la persona)",
+    "grupo": "excluida"
+  },
+  {
+    "variable": "International",
+    "nombre": "Estudiante internacional",
+    "significado": "1 = sí, 0 = no",
+    "rango_observado": "0 o 1",
+    "valores_distintos": 2,
+    "uso": "Excluida: atributo sensible (no se decide el apoyo según quién es la persona)",
+    "grupo": "excluida"
+  },
+  {
+    "variable": "Curricular units 1st sem (credited)",
+    "nombre": "Materias convalidadas (1.er sem.)",
+    "significado": "Materias reconocidas de estudios anteriores en el 1.er semestre",
+    "rango_observado": "0 a 20",
+    "valores_distintos": 21,
+    "uso": "Candidata",
+    "grupo": "candidata"
+  },
+  {
+    "variable": "Curricular units 1st sem (enrolled)",
+    "nombre": "Materias inscritas (1.er sem.)",
+    "significado": "Materias en que se inscribió en el 1.er semestre",
+    "rango_observado": "0 a 26",
+    "valores_distintos": 23,
+    "uso": "Candidata",
+    "grupo": "candidata"
+  },
+  {
+    "variable": "Curricular units 1st sem (evaluations)",
+    "nombre": "Evaluaciones rendidas (1.er sem.)",
+    "significado": "Cantidad de evaluaciones rendidas en el 1.er semestre",
+    "rango_observado": "0 a 45",
+    "valores_distintos": 35,
+    "uso": "Candidata",
+    "grupo": "candidata"
+  },
+  {
+    "variable": "Curricular units 1st sem (approved)",
+    "nombre": "Materias aprobadas (1.er sem.)",
+    "significado": "Materias aprobadas en el 1.er semestre",
+    "rango_observado": "0 a 26",
+    "valores_distintos": 23,
+    "uso": "Candidata",
+    "grupo": "candidata"
+  },
+  {
+    "variable": "Curricular units 1st sem (grade)",
+    "nombre": "Promedio de notas (1.er sem.)",
+    "significado": "Promedio de notas del 1.er semestre (escala 0 a 20)",
+    "rango_observado": "0 a 18.875",
+    "valores_distintos": 797,
+    "uso": "Candidata",
+    "grupo": "candidata"
+  },
+  {
+    "variable": "Curricular units 1st sem (without evaluations)",
+    "nombre": "Materias sin evaluar (1.er sem.)",
+    "significado": "Materias inscritas sin ninguna evaluación en el 1.er semestre",
+    "rango_observado": "0 a 12",
+    "valores_distintos": 11,
+    "uso": "Candidata",
+    "grupo": "candidata"
+  },
+  {
+    "variable": "Curricular units 2nd sem (credited)",
+    "nombre": "Materias convalidadas (2.º sem.)",
+    "significado": "Igual que la del 1.er semestre, para el 2.º",
+    "rango_observado": "0 a 19",
+    "valores_distintos": 19,
+    "uso": "Excluida: el 2.º semestre aún no existe al momento de decidir (fuga temporal)",
+    "grupo": "excluida"
+  },
+  {
+    "variable": "Curricular units 2nd sem (enrolled)",
+    "nombre": "Materias inscritas (2.º sem.)",
+    "significado": "Igual que la del 1.er semestre, para el 2.º",
+    "rango_observado": "0 a 23",
+    "valores_distintos": 22,
+    "uso": "Excluida: el 2.º semestre aún no existe al momento de decidir (fuga temporal)",
+    "grupo": "excluida"
+  },
+  {
+    "variable": "Curricular units 2nd sem (evaluations)",
+    "nombre": "Evaluaciones rendidas (2.º sem.)",
+    "significado": "Igual que la del 1.er semestre, para el 2.º",
+    "rango_observado": "0 a 33",
+    "valores_distintos": 30,
+    "uso": "Excluida: el 2.º semestre aún no existe al momento de decidir (fuga temporal)",
+    "grupo": "excluida"
+  },
+  {
+    "variable": "Curricular units 2nd sem (approved)",
+    "nombre": "Materias aprobadas (2.º sem.)",
+    "significado": "Igual que la del 1.er semestre, para el 2.º",
+    "rango_observado": "0 a 20",
+    "valores_distintos": 20,
+    "uso": "Excluida: el 2.º semestre aún no existe al momento de decidir (fuga temporal)",
+    "grupo": "excluida"
+  },
+  {
+    "variable": "Curricular units 2nd sem (grade)",
+    "nombre": "Promedio de notas (2.º sem.)",
+    "significado": "Igual que la del 1.er semestre, para el 2.º",
+    "rango_observado": "0 a 18.5714",
+    "valores_distintos": 782,
+    "uso": "Excluida: el 2.º semestre aún no existe al momento de decidir (fuga temporal)",
+    "grupo": "excluida"
+  },
+  {
+    "variable": "Curricular units 2nd sem (without evaluations)",
+    "nombre": "Materias sin evaluar (2.º sem.)",
+    "significado": "Igual que la del 1.er semestre, para el 2.º",
+    "rango_observado": "0 a 12",
+    "valores_distintos": 10,
+    "uso": "Excluida: el 2.º semestre aún no existe al momento de decidir (fuga temporal)",
+    "grupo": "excluida"
+  },
+  {
+    "variable": "Unemployment rate",
+    "nombre": "Tasa de desempleo (%)",
+    "significado": "Tasa de desempleo del país (indicador económico)",
+    "rango_observado": "7.6 a 16.2",
+    "valores_distintos": 10,
+    "uso": "Excluida: indicador económico del país compartido por grupos enteros de estudiantes (solo 10 combinaciones distintas en todo el archivo); no describe al estudiante ni permite una acción",
+    "grupo": "excluida"
+  },
+  {
+    "variable": "Inflation rate",
+    "nombre": "Tasa de inflación (%)",
+    "significado": "Tasa de inflación del país (indicador económico)",
+    "rango_observado": "-0.8 a 3.7",
+    "valores_distintos": 9,
+    "uso": "Excluida: indicador económico del país compartido por grupos enteros de estudiantes (solo 10 combinaciones distintas en todo el archivo); no describe al estudiante ni permite una acción",
+    "grupo": "excluida"
+  },
+  {
+    "variable": "GDP",
+    "nombre": "PIB",
+    "significado": "Indicador del producto interno bruto del país",
+    "rango_observado": "-4.06 a 3.51",
+    "valores_distintos": 10,
+    "uso": "Excluida: indicador económico del país compartido por grupos enteros de estudiantes (solo 10 combinaciones distintas en todo el archivo); no describe al estudiante ni permite una acción",
+    "grupo": "excluida"
+  },
+  {
+    "variable": "Target",
+    "nombre": "Situación final",
+    "significado": "Dropout = abandonó, Enrolled = sigue inscrito al terminar la duración normal, Graduate = se graduó",
+    "rango_observado": "Dropout / Enrolled / Graduate",
+    "valores_distintos": 3,
+    "uso": "Objetivo: se convierte en Abandono (1) frente a No abandono (0)",
+    "grupo": "objetivo"
+  }
+]

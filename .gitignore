@@ -1,0 +1,11 @@
+# Entorno local (se recrea con requirements.txt)
+.venv/
+__pycache__/
+
+# Documentos de trabajo del equipo (no forman parte del sitio)
+docs/fuente/
+docs/*.docx
+~$*
+
+# Material interno del equipo
+GUIA_PROYECTO.md

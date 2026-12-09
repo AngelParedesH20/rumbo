@@ -1,0 +1,48 @@
+{
+  "node": "v24.10.0",
+  "filas": 664,
+  "diferencia_maxima": 2.220446049250313e-16,
+  "niveles_iguales": 664,
+  "casos": [
+    {
+      "nivel": "regular",
+      "python": 0.10189756237417359,
+      "sitio": 0.10189756237417355,
+      "igual": true
+    },
+    {
+      "nivel": "preventiva",
+      "python": 0.3337680324754958,
+      "sitio": 0.3337680324754958,
+      "igual": true
+    },
+    {
+      "nivel": "prioritaria",
+      "python": 0.9041999219190371,
+      "sitio": 0.9041999219190371,
+      "igual": true
+    }
+  ],
+  "pruebas": [
+    {
+      "prueba": "datos.js (lo que carga el sitio) tiene el mismo modelo que model.json",
+      "ok": true
+    },
+    {
+      "prueba": "Diferencia máxima de probabilidad en las 664 filas de prueba menor que 1e-9",
+      "ok": true,
+      "detalle": "2.22e-16"
+    },
+    {
+      "prueba": "El nivel de recomendación coincide en todas las filas de prueba",
+      "ok": true,
+      "detalle": "664 de 664"
+    },
+    {
+      "prueba": "Los 3 casos precargados dan en el sitio lo mismo que en Python",
+      "ok": true,
+      "detalle": "regular 0.101898 · preventiva 0.333768 · prioritaria 0.904200"
+    }
+  ],
+  "pruebas_ok": true
+}

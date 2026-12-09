@@ -1,0 +1,969 @@
+{
+  "integrantes": [
+    "Angel Fabricio Paredes Campos",
+    "Jonatan Moreira Romero"
+  ],
+  "fase1": {
+    "filas": 4424,
+    "columnas": 37,
+    "clases": {
+      "Dropout": {
+        "n": 1421,
+        "pct": 32.1
+      },
+      "Enrolled": {
+        "n": 794,
+        "pct": 17.9
+      },
+      "Graduate": {
+        "n": 2209,
+        "pct": 49.9
+      }
+    },
+    "objetivo_binario": {
+      "abandono_1": {
+        "n": 1421,
+        "pct": 32.1
+      },
+      "no_abandono_0": {
+        "n": 3003,
+        "pct": 67.9
+      }
+    },
+    "n_candidatas": 13,
+    "n_excluidas": 23,
+    "pruebas": 22,
+    "pruebas_ok": true,
+    "diccionario": [
+      {
+        "variable": "Marital Status",
+        "nombre": "Estado civil",
+        "significado": "1 soltero, 2 casado, 3 viudo, 4 divorciado, 5 unión de hecho, 6 separado legalmente",
+        "rango_observado": "1 a 6",
+        "valores_distintos": 6,
+        "uso": "Excluida: atributo sensible (no se decide el apoyo según quién es la persona)",
+        "grupo": "excluida"
+      },
+      {
+        "variable": "Application mode",
+        "nombre": "Modalidad de ingreso",
+        "significado": "Vía de admisión del sistema portugués (18 códigos: 1.ª fase general, mayores de 23 años, estudiante internacional, traslado, etc.)",
+        "rango_observado": "1 a 57",
+        "valores_distintos": 18,
+        "uso": "Excluida: códigos propios del sistema portugués que incluyen categorías por edad y nacionalidad (atributos sensibles indirectos)",
+        "grupo": "excluida"
+      },
+      {
+        "variable": "Application order",
+        "nombre": "Orden de preferencia de la carrera",
+        "significado": "Lugar que ocupaba la carrera en la postulación (0 = primera opción, 9 = última)",
+        "rango_observado": "0 a 9",
+        "valores_distintos": 8,
+        "uso": "Candidata",
+        "grupo": "candidata"
+      },
+      {
+        "variable": "Course",
+        "nombre": "Carrera",
+        "significado": "17 carreras de la institución (Enfermería, Gestión, Ingeniería Informática, Turismo, etc.)",
+        "rango_observado": "33 a 9991",
+        "valores_distintos": 17,
+        "uso": "Excluida: carreras de una institución concreta de Portugal; el modelo no serviría para otras carreras",
+        "grupo": "excluida"
+      },
+      {
+        "variable": "Daytime/evening attendance",
+        "nombre": "Turno",
+        "significado": "1 = diurno, 0 = nocturno",
+        "rango_observado": "0 o 1",
+        "valores_distintos": 2,
+        "uso": "Candidata",
+        "grupo": "candidata"
+      },
+      {
+        "variable": "Previous qualification",
+        "nombre": "Formación previa",
+        "significado": "Nivel de estudios previos (17 códigos del sistema educativo portugués)",
+        "rango_observado": "1 a 43",
+        "valores_distintos": 17,
+        "uso": "Excluida: códigos del sistema portugués; la nota de la formación previa ya resume el rendimiento anterior",
+        "grupo": "excluida"
+      },
+      {
+        "variable": "Previous qualification (grade)",
+        "nombre": "Nota de la formación previa",
+        "significado": "Nota de los estudios previos (0 a 200)",
+        "rango_observado": "95 a 190",
+        "valores_distintos": 101,
+        "uso": "Candidata",
+        "grupo": "candidata"
+      },
+      {
+        "variable": "Nacionality",
+        "nombre": "Nacionalidad",
+        "significado": "21 códigos de país (portuguesa, brasileña, angoleña, etc.)",
+        "rango_observado": "1 a 109",
+        "valores_distintos": 21,
+        "uso": "Excluida: atributo sensible (no se decide el apoyo según quién es la persona)",
+        "grupo": "excluida"
+      },
+      {
+        "variable": "Mother's qualification",
+        "nombre": "Nivel educativo de la madre",
+        "significado": "Nivel de estudios de la madre (29 códigos)",
+        "rango_observado": "1 a 44",
+        "valores_distintos": 29,
+        "uso": "Excluida: atributo sensible (no se decide el apoyo según quién es la persona)",
+        "grupo": "excluida"
+      },
+      {
+        "variable": "Father's qualification",
+        "nombre": "Nivel educativo del padre",
+        "significado": "Nivel de estudios del padre (34 códigos)",
+        "rango_observado": "1 a 44",
+        "valores_distintos": 34,
+        "uso": "Excluida: atributo sensible (no se decide el apoyo según quién es la persona)",
+        "grupo": "excluida"
+      },
+      {
+        "variable": "Mother's occupation",
+        "nombre": "Ocupación de la madre",
+        "significado": "Ocupación de la madre (32 códigos)",
+        "rango_observado": "0 a 194",
+        "valores_distintos": 32,
+        "uso": "Excluida: atributo sensible (no se decide el apoyo según quién es la persona)",
+        "grupo": "excluida"
+      },
+      {
+        "variable": "Father's occupation",
+        "nombre": "Ocupación del padre",
+        "significado": "Ocupación del padre (46 códigos)",
+        "rango_observado": "0 a 195",
+        "valores_distintos": 46,
+        "uso": "Excluida: atributo sensible (no se decide el apoyo según quién es la persona)",
+        "grupo": "excluida"
+      },
+      {
+        "variable": "Admission grade",
+        "nombre": "Nota de admisión",
+        "significado": "Nota de ingreso a la carrera (0 a 200)",
+        "rango_observado": "95 a 190",
+        "valores_distintos": 620,
+        "uso": "Candidata",
+        "grupo": "candidata"
+      },
+      {
+        "variable": "Displaced",
+        "nombre": "Desplazado",
+        "significado": "1 = sí, 0 = no. La ficha de UCI no explica qué significa",
+        "rango_observado": "0 o 1",
+        "valores_distintos": 2,
+        "uso": "Excluida: su significado no está documentado; no podríamos explicarla ni derivar una acción",
+        "grupo": "excluida"
+      },
+      {
+        "variable": "Educational special needs",
+        "nombre": "Necesidades educativas especiales",
+        "significado": "1 = sí, 0 = no",
+        "rango_observado": "0 o 1",
+        "valores_distintos": 2,
+        "uso": "Excluida: atributo sensible (salud o discapacidad)",
+        "grupo": "excluida"
+      },
+      {
+        "variable": "Debtor",
+        "nombre": "Deudor",
+        "significado": "Tiene deudas (1 = sí, 0 = no)",
+        "rango_observado": "0 o 1",
+        "valores_distintos": 2,
+        "uso": "Candidata",
+        "grupo": "candidata"
+      },
+      {
+        "variable": "Tuition fees up to date",
+        "nombre": "Matrícula al día",
+        "significado": "Pagos de matrícula al día (1 = sí, 0 = no)",
+        "rango_observado": "0 o 1",
+        "valores_distintos": 2,
+        "uso": "Candidata (en la fase 2 se revisa si funciona como fuga de información)",
+        "grupo": "candidata"
+      },
+      {
+        "variable": "Gender",
+        "nombre": "Género",
+        "significado": "1 = masculino, 0 = femenino",
+        "rango_observado": "0 o 1",
+        "valores_distintos": 2,
+        "uso": "Excluida: atributo sensible (no se decide el apoyo según quién es la persona)",
+        "grupo": "excluida"
+      },
+      {
+        "variable": "Scholarship holder",
+        "nombre": "Becado",
+        "significado": "1 = sí, 0 = no",
+        "rango_observado": "0 o 1",
+        "valores_distintos": 2,
+        "uso": "Candidata",
+        "grupo": "candidata"
+      },
+      {
+        "variable": "Age at enrollment",
+        "nombre": "Edad al matricularse",
+        "significado": "Edad en años al ingresar (la ficha la marca como dato demográfico)",
+        "rango_observado": "17 a 70",
+        "valores_distintos": 46,
+        "uso": "Excluida: atributo sensible (no se decide el apoyo según quién es la persona)",
+        "grupo": "excluida"
+      },
+      {
+        "variable": "International",
+        "nombre": "Estudiante internacional",
+        "significado": "1 = sí, 0 = no",
+        "rango_observado": "0 o 1",
+        "valores_distintos": 2,
+        "uso": "Excluida: atributo sensible (no se decide el apoyo según quién es la persona)",
+        "grupo": "excluida"
+      },
+      {
+        "variable": "Curricular units 1st sem (credited)",
+        "nombre": "Materias convalidadas (1.er sem.)",
+        "significado": "Materias reconocidas de estudios anteriores en el 1.er semestre",
+        "rango_observado": "0 a 20",
+        "valores_distintos": 21,
+        "uso": "Candidata",
+        "grupo": "candidata"
+      },
+      {
+        "variable": "Curricular units 1st sem (enrolled)",
+        "nombre": "Materias inscritas (1.er sem.)",
+        "significado": "Materias en que se inscribió en el 1.er semestre",
+        "rango_observado": "0 a 26",
+        "valores_distintos": 23,
+        "uso": "Candidata",
+        "grupo": "candidata"
+      },
+      {
+        "variable": "Curricular units 1st sem (evaluations)",
+        "nombre": "Evaluaciones rendidas (1.er sem.)",
+        "significado": "Cantidad de evaluaciones rendidas en el 1.er semestre",
+        "rango_observado": "0 a 45",
+        "valores_distintos": 35,
+        "uso": "Candidata",
+        "grupo": "candidata"
+      },
+      {
+        "variable": "Curricular units 1st sem (approved)",
+        "nombre": "Materias aprobadas (1.er sem.)",
+        "significado": "Materias aprobadas en el 1.er semestre",
+        "rango_observado": "0 a 26",
+        "valores_distintos": 23,
+        "uso": "Candidata",
+        "grupo": "candidata"
+      },
+      {
+        "variable": "Curricular units 1st sem (grade)",
+        "nombre": "Promedio de notas (1.er sem.)",
+        "significado": "Promedio de notas del 1.er semestre (escala 0 a 20)",
+        "rango_observado": "0 a 18.875",
+        "valores_distintos": 797,
+        "uso": "Candidata",
+        "grupo": "candidata"
+      },
+      {
+        "variable": "Curricular units 1st sem (without evaluations)",
+        "nombre": "Materias sin evaluar (1.er sem.)",
+        "significado": "Materias inscritas sin ninguna evaluación en el 1.er semestre",
+        "rango_observado": "0 a 12",
+        "valores_distintos": 11,
+        "uso": "Candidata",
+        "grupo": "candidata"
+      },
+      {
+        "variable": "Curricular units 2nd sem (credited)",
+        "nombre": "Materias convalidadas (2.º sem.)",
+        "significado": "Igual que la del 1.er semestre, para el 2.º",
+        "rango_observado": "0 a 19",
+        "valores_distintos": 19,
+        "uso": "Excluida: el 2.º semestre aún no existe al momento de decidir (fuga temporal)",
+        "grupo": "excluida"
+      },
+      {
+        "variable": "Curricular units 2nd sem (enrolled)",
+        "nombre": "Materias inscritas (2.º sem.)",
+        "significado": "Igual que la del 1.er semestre, para el 2.º",
+        "rango_observado": "0 a 23",
+        "valores_distintos": 22,
+        "uso": "Excluida: el 2.º semestre aún no existe al momento de decidir (fuga temporal)",
+        "grupo": "excluida"
+      },
+      {
+        "variable": "Curricular units 2nd sem (evaluations)",
+        "nombre": "Evaluaciones rendidas (2.º sem.)",
+        "significado": "Igual que la del 1.er semestre, para el 2.º",
+        "rango_observado": "0 a 33",
+        "valores_distintos": 30,
+        "uso": "Excluida: el 2.º semestre aún no existe al momento de decidir (fuga temporal)",
+        "grupo": "excluida"
+      },
+      {
+        "variable": "Curricular units 2nd sem (approved)",
+        "nombre": "Materias aprobadas (2.º sem.)",
+        "significado": "Igual que la del 1.er semestre, para el 2.º",
+        "rango_observado": "0 a 20",
+        "valores_distintos": 20,
+        "uso": "Excluida: el 2.º semestre aún no existe al momento de decidir (fuga temporal)",
+        "grupo": "excluida"
+      },
+      {
+        "variable": "Curricular units 2nd sem (grade)",
+        "nombre": "Promedio de notas (2.º sem.)",
+        "significado": "Igual que la del 1.er semestre, para el 2.º",
+        "rango_observado": "0 a 18.5714",
+        "valores_distintos": 782,
+        "uso": "Excluida: el 2.º semestre aún no existe al momento de decidir (fuga temporal)",
+        "grupo": "excluida"
+      },
+      {
+        "variable": "Curricular units 2nd sem (without evaluations)",
+        "nombre": "Materias sin evaluar (2.º sem.)",
+        "significado": "Igual que la del 1.er semestre, para el 2.º",
+        "rango_observado": "0 a 12",
+        "valores_distintos": 10,
+        "uso": "Excluida: el 2.º semestre aún no existe al momento de decidir (fuga temporal)",
+        "grupo": "excluida"
+      },
+      {
+        "variable": "Unemployment rate",
+        "nombre": "Tasa de desempleo (%)",
+        "significado": "Tasa de desempleo del país (indicador económico)",
+        "rango_observado": "7.6 a 16.2",
+        "valores_distintos": 10,
+        "uso": "Excluida: indicador económico del país compartido por grupos enteros de estudiantes (solo 10 combinaciones distintas en todo el archivo); no describe al estudiante ni permite una acción",
+        "grupo": "excluida"
+      },
+      {
+        "variable": "Inflation rate",
+        "nombre": "Tasa de inflación (%)",
+        "significado": "Tasa de inflación del país (indicador económico)",
+        "rango_observado": "-0.8 a 3.7",
+        "valores_distintos": 9,
+        "uso": "Excluida: indicador económico del país compartido por grupos enteros de estudiantes (solo 10 combinaciones distintas en todo el archivo); no describe al estudiante ni permite una acción",
+        "grupo": "excluida"
+      },
+      {
+        "variable": "GDP",
+        "nombre": "PIB",
+        "significado": "Indicador del producto interno bruto del país",
+        "rango_observado": "-4.06 a 3.51",
+        "valores_distintos": 10,
+        "uso": "Excluida: indicador económico del país compartido por grupos enteros de estudiantes (solo 10 combinaciones distintas en todo el archivo); no describe al estudiante ni permite una acción",
+        "grupo": "excluida"
+      },
+      {
+        "variable": "Target",
+        "nombre": "Situación final",
+        "significado": "Dropout = abandonó, Enrolled = sigue inscrito al terminar la duración normal, Graduate = se graduó",
+        "rango_observado": "Dropout / Enrolled / Graduate",
+        "valores_distintos": 3,
+        "uso": "Objetivo: se convierte en Abandono (1) frente a No abandono (0)",
+        "grupo": "objetivo"
+      }
+    ]
+  },
+  "fase2": {
+    "particiones": {
+      "entrenamiento": {
+        "filas": 3096,
+        "pct_filas": 70.0,
+        "abandonos": 995,
+        "pct_abandono": 32.1
+      },
+      "validacion": {
+        "filas": 664,
+        "pct_filas": 15.0,
+        "abandonos": 213,
+        "pct_abandono": 32.1
+      },
+      "prueba": {
+        "filas": 664,
+        "pct_filas": 15.0,
+        "abandonos": 213,
+        "pct_abandono": 32.1
+      }
+    },
+    "fuga": [
+      {
+        "variable": "Tuition fees up to date",
+        "nombre": "Matrícula al día",
+        "grupo_riesgo": "Matrícula NO al día",
+        "estudiantes_grupo": 363,
+        "pct_grupo": 11.7,
+        "abandono_grupo": 87.1,
+        "abandono_resto": 24.8,
+        "fuga": false,
+        "decision": "Se conserva"
+      },
+      {
+        "variable": "Debtor",
+        "nombre": "Deudor",
+        "grupo_riesgo": "Deudor = sí",
+        "estudiantes_grupo": 364,
+        "pct_grupo": 11.8,
+        "abandono_grupo": 63.5,
+        "abandono_resto": 28.0,
+        "fuga": false,
+        "decision": "Se conserva"
+      }
+    ],
+    "candidatas": [
+      {
+        "variable": "Application order",
+        "nombre": "Orden de preferencia de la carrera",
+        "auc": 0.4604,
+        "separacion": 0.5396,
+        "sentido": "más alto → menos abandono",
+        "obligatoria": false,
+        "decision": "Descartada",
+        "motivo": "Separa poco: 0,540 < 0,55"
+      },
+      {
+        "variable": "Daytime/evening attendance",
+        "nombre": "Turno",
+        "auc": 0.4748,
+        "separacion": 0.5252,
+        "sentido": "más alto → menos abandono",
+        "obligatoria": false,
+        "decision": "Descartada",
+        "motivo": "Separa poco: 0,525 < 0,55"
+      },
+      {
+        "variable": "Previous qualification (grade)",
+        "nombre": "Nota de la formación previa",
+        "auc": 0.4532,
+        "separacion": 0.5468,
+        "sentido": "más alto → menos abandono",
+        "obligatoria": false,
+        "decision": "Descartada",
+        "motivo": "Separa poco: 0,547 < 0,55"
+      },
+      {
+        "variable": "Admission grade",
+        "nombre": "Nota de admisión",
+        "auc": 0.4378,
+        "separacion": 0.5622,
+        "sentido": "más alto → menos abandono",
+        "obligatoria": false,
+        "decision": "Seleccionada",
+        "motivo": "Separa: 0,562"
+      },
+      {
+        "variable": "Debtor",
+        "nombre": "Deudor",
+        "auc": 0.5844,
+        "separacion": 0.5844,
+        "sentido": "más alto → más abandono",
+        "obligatoria": false,
+        "decision": "Seleccionada",
+        "motivo": "Separa: 0,584"
+      },
+      {
+        "variable": "Tuition fees up to date",
+        "nombre": "Matrícula al día",
+        "auc": 0.3524,
+        "separacion": 0.6476,
+        "sentido": "más alto → menos abandono",
+        "obligatoria": false,
+        "decision": "Seleccionada",
+        "motivo": "Separa: 0,648"
+      },
+      {
+        "variable": "Scholarship holder",
+        "nombre": "Becado",
+        "auc": 0.384,
+        "separacion": 0.616,
+        "sentido": "más alto → menos abandono",
+        "obligatoria": false,
+        "decision": "Seleccionada",
+        "motivo": "Separa: 0,616"
+      },
+      {
+        "variable": "Curricular units 1st sem (credited)",
+        "nombre": "Materias convalidadas (1.er sem.)",
+        "auc": 0.4953,
+        "separacion": 0.5047,
+        "sentido": "más alto → menos abandono",
+        "obligatoria": false,
+        "decision": "Descartada",
+        "motivo": "Separa poco: 0,505 < 0,55"
+      },
+      {
+        "variable": "Curricular units 1st sem (enrolled)",
+        "nombre": "Materias inscritas (1.er sem.)",
+        "auc": 0.3972,
+        "separacion": 0.6028,
+        "sentido": "más alto → menos abandono",
+        "obligatoria": true,
+        "decision": "Seleccionada",
+        "motivo": "Separa: 0,603"
+      },
+      {
+        "variable": "Curricular units 1st sem (evaluations)",
+        "nombre": "Evaluaciones rendidas (1.er sem.)",
+        "auc": 0.4755,
+        "separacion": 0.5245,
+        "sentido": "más alto → menos abandono",
+        "obligatoria": false,
+        "decision": "Descartada",
+        "motivo": "Separa poco: 0,524 < 0,55"
+      },
+      {
+        "variable": "Curricular units 1st sem (approved)",
+        "nombre": "Materias aprobadas (1.er sem.)",
+        "auc": 0.188,
+        "separacion": 0.812,
+        "sentido": "más alto → menos abandono",
+        "obligatoria": true,
+        "decision": "Seleccionada",
+        "motivo": "Separa: 0,812"
+      },
+      {
+        "variable": "Curricular units 1st sem (grade)",
+        "nombre": "Promedio de notas (1.er sem.)",
+        "auc": 0.2333,
+        "separacion": 0.7667,
+        "sentido": "más alto → menos abandono",
+        "obligatoria": false,
+        "decision": "Seleccionada",
+        "motivo": "Separa: 0,767"
+      },
+      {
+        "variable": "Curricular units 1st sem (without evaluations)",
+        "nombre": "Materias sin evaluar (1.er sem.)",
+        "auc": 0.5158,
+        "separacion": 0.5158,
+        "sentido": "más alto → más abandono",
+        "obligatoria": false,
+        "decision": "Descartada",
+        "motivo": "Separa poco: 0,516 < 0,55"
+      }
+    ],
+    "seleccionadas": [
+      "Admission grade",
+      "Debtor",
+      "Tuition fees up to date",
+      "Scholarship holder",
+      "Curricular units 1st sem (enrolled)",
+      "Curricular units 1st sem (approved)",
+      "Curricular units 1st sem (grade)"
+    ],
+    "variables_finales": [
+      {
+        "variable": "Admission grade",
+        "nombre": "Nota de admisión",
+        "media_ent": 127.13788759689923,
+        "desv_ent": 14.484583332746677,
+        "min_ent": 95.0,
+        "max_ent": 190.0,
+        "binaria": false
+      },
+      {
+        "variable": "Debtor",
+        "nombre": "Deudor",
+        "media_ent": 0.11757105943152454,
+        "desv_ent": 0.32209952718945967,
+        "min_ent": 0.0,
+        "max_ent": 1.0,
+        "binaria": true
+      },
+      {
+        "variable": "Tuition fees up to date",
+        "nombre": "Matrícula al día",
+        "media_ent": 0.8827519379844961,
+        "desv_ent": 0.3217156414741323,
+        "min_ent": 0.0,
+        "max_ent": 1.0,
+        "binaria": true
+      },
+      {
+        "variable": "Scholarship holder",
+        "nombre": "Becado",
+        "media_ent": 0.25193798449612403,
+        "desv_ent": 0.43412583021994305,
+        "min_ent": 0.0,
+        "max_ent": 1.0,
+        "binaria": true
+      },
+      {
+        "variable": "Curricular units 1st sem (enrolled)",
+        "nombre": "Materias inscritas (1.er sem.)",
+        "media_ent": 6.250322997416021,
+        "desv_ent": 2.440572728789265,
+        "min_ent": 0.0,
+        "max_ent": 26.0,
+        "binaria": false
+      },
+      {
+        "variable": "Curricular units 1st sem (approved)",
+        "nombre": "Materias aprobadas (1.er sem.)",
+        "media_ent": 4.6773255813953485,
+        "desv_ent": 3.058677253744757,
+        "min_ent": 0.0,
+        "max_ent": 26.0,
+        "binaria": false
+      },
+      {
+        "variable": "Curricular units 1st sem (grade)",
+        "nombre": "Promedio de notas (1.er sem.)",
+        "media_ent": 10.592782059108528,
+        "desv_ent": 4.8907427980762535,
+        "min_ent": 0.0,
+        "max_ent": 18.0,
+        "binaria": false
+      }
+    ],
+    "pruebas": 11,
+    "pruebas_ok": true
+  },
+  "fase3": {
+    "grilla_C": [
+      {
+        "C": 0.001,
+        "logloss_val": 0.4707673754648272,
+        "auc_val": 0.8616584949460251,
+        "iteraciones": 7
+      },
+      {
+        "C": 0.01,
+        "logloss_val": 0.39643166725615403,
+        "auc_val": 0.8722661170273674,
+        "iteraciones": 8
+      },
+      {
+        "C": 0.1,
+        "logloss_val": 0.3762434994736348,
+        "auc_val": 0.8771587395771525,
+        "iteraciones": 10
+      },
+      {
+        "C": 1,
+        "logloss_val": 0.37465475469423676,
+        "auc_val": 0.8775959526560694,
+        "iteraciones": 10
+      },
+      {
+        "C": 10,
+        "logloss_val": 0.3745553691005269,
+        "auc_val": 0.8776063624912817,
+        "iteraciones": 10
+      },
+      {
+        "C": 100,
+        "logloss_val": 0.3745463096849036,
+        "auc_val": 0.8775647231504323,
+        "iteraciones": 10
+      }
+    ],
+    "C": 1,
+    "coeficientes": [
+      {
+        "variable": "Curricular units 1st sem (approved)",
+        "nombre": "Materias aprobadas (1.er sem.)",
+        "coef_escalado": -1.9212732663990844,
+        "odds_por_desv": 0.14642041120131571,
+        "coef_original": -0.6281386060091361
+      },
+      {
+        "variable": "Curricular units 1st sem (enrolled)",
+        "nombre": "Materias inscritas (1.er sem.)",
+        "coef_escalado": 1.1715322456603359,
+        "odds_por_desv": 3.226933306958768,
+        "coef_original": 0.48002349278135104
+      },
+      {
+        "variable": "Tuition fees up to date",
+        "nombre": "Matrícula al día",
+        "coef_escalado": -0.7612045282441663,
+        "odds_por_desv": 0.46710344871942155,
+        "coef_original": -2.3660787046481584
+      },
+      {
+        "variable": "Scholarship holder",
+        "nombre": "Becado",
+        "coef_escalado": -0.3845406909691569,
+        "odds_por_desv": 0.680763245113391,
+        "coef_original": -0.8857816425581849
+      },
+      {
+        "variable": "Curricular units 1st sem (grade)",
+        "nombre": "Promedio de notas (1.er sem.)",
+        "coef_escalado": -0.246969162717181,
+        "odds_por_desv": 0.7811647821592763,
+        "coef_original": -0.050497270642472745
+      },
+      {
+        "variable": "Debtor",
+        "nombre": "Deudor",
+        "coef_escalado": 0.21666590069619976,
+        "odds_por_desv": 1.2419291051671193,
+        "coef_original": 0.6726675527491737
+      },
+      {
+        "variable": "Admission grade",
+        "nombre": "Nota de admisión",
+        "coef_escalado": -0.09238783764236218,
+        "odds_por_desv": 0.9117514694239699,
+        "coef_original": -0.00637835659611224
+      }
+    ],
+    "u1": 0.27,
+    "u2": 0.5,
+    "validacion": {
+      "modelo": {
+        "recall": 0.8028169014084507,
+        "precision": 0.6923076923076923,
+        "f1": 0.7434782608695653,
+        "exactitud": 0.822289156626506,
+        "marcados_pct": 37.1987951807229,
+        "auc": 0.8775959526560694
+      },
+      "referencia": {
+        "recall": 0.5539906103286385,
+        "precision": 0.8137931034482758,
+        "f1": 0.659217877094972,
+        "exactitud": 0.8162650602409639,
+        "marcados_pct": 21.837349397590362
+      }
+    },
+    "niveles_validacion": [
+      {
+        "nivel": "Seguimiento regular",
+        "estudiantes": 417,
+        "pct": 62.80120481927711,
+        "abandono_real_pct": 10.071942446043165
+      },
+      {
+        "nivel": "Tutoría preventiva",
+        "estudiantes": 90,
+        "pct": 13.55421686746988,
+        "abandono_real_pct": 42.22222222222222
+      },
+      {
+        "nivel": "Intervención prioritaria",
+        "estudiantes": 157,
+        "pct": 23.64457831325301,
+        "abandono_real_pct": 84.71337579617835
+      }
+    ],
+    "auc_entrenamiento": 0.8822986900231763,
+    "pruebas": 10,
+    "pruebas_ok": true
+  },
+  "fase4": {
+    "estudiantes_prueba": 664,
+    "abandono_real_pct": 32.07831325301205,
+    "modelo": {
+      "vp": 180,
+      "fn": 33,
+      "fp": 74,
+      "vn": 377,
+      "recall": 0.8450704225352113,
+      "precision": 0.7086614173228346,
+      "f1": 0.7708779443254818,
+      "exactitud": 0.838855421686747,
+      "marcados_pct": 38.25301204819277,
+      "auc": 0.901366811363376
+    },
+    "referencia": {
+      "vp": 124,
+      "fn": 89,
+      "fp": 30,
+      "vn": 421,
+      "recall": 0.5821596244131455,
+      "precision": 0.8051948051948052,
+      "f1": 0.6757493188010899,
+      "exactitud": 0.8207831325301205,
+      "marcados_pct": 23.19277108433735
+    },
+    "criterio": {
+      "recall_modelo": 0.8450704225352113,
+      "recall_minimo": 0.75,
+      "cumple_recall": true,
+      "f1_modelo": 0.7708779443254818,
+      "f1_referencia": 0.6757493188010899,
+      "cumple_f1": true,
+      "cumple": true
+    },
+    "niveles": [
+      {
+        "nivel": "Seguimiento regular",
+        "estudiantes": 410,
+        "pct": 61.74698795180723,
+        "abandonos": 33,
+        "abandono_real_pct": 8.048780487804878
+      },
+      {
+        "nivel": "Tutoría preventiva",
+        "estudiantes": 93,
+        "pct": 14.006024096385541,
+        "abandonos": 45,
+        "abandono_real_pct": 48.38709677419355
+      },
+      {
+        "nivel": "Intervención prioritaria",
+        "estudiantes": 161,
+        "pct": 24.246987951807228,
+        "abandonos": 135,
+        "abandono_real_pct": 83.85093167701864
+      }
+    ],
+    "calibracion": [
+      {
+        "desde": 0,
+        "hasta": 0.1,
+        "estudiantes": 201,
+        "prob_media_pct": 6.204134224981819,
+        "abandono_real_pct": 4.477611940298507
+      },
+      {
+        "desde": 0.1,
+        "hasta": 0.3,
+        "estudiantes": 223,
+        "prob_media_pct": 16.252514680489945,
+        "abandono_real_pct": 14.349775784753364
+      },
+      {
+        "desde": 0.3,
+        "hasta": 0.5,
+        "estudiantes": 79,
+        "prob_media_pct": 36.11192365219776,
+        "abandono_real_pct": 46.835443037974684
+      },
+      {
+        "desde": 0.5,
+        "hasta": 0.7,
+        "estudiantes": 30,
+        "prob_media_pct": 59.65350189333575,
+        "abandono_real_pct": 53.333333333333336
+      },
+      {
+        "desde": 0.7,
+        "hasta": 0.9,
+        "estudiantes": 49,
+        "prob_media_pct": 80.96757096852596,
+        "abandono_real_pct": 81.63265306122449
+      },
+      {
+        "desde": 0.9,
+        "hasta": 1.0,
+        "estudiantes": 82,
+        "prob_media_pct": 95.45202842064202,
+        "abandono_real_pct": 96.34146341463415
+      }
+    ],
+    "equidad_genero": [
+      {
+        "grupo": "Mujeres",
+        "estudiantes": 421,
+        "abandono_real_pct": 23.75296912114014,
+        "recall": 0.82,
+        "precision": 0.6456692913385826,
+        "marcados_pct": 30.16627078384798
+      },
+      {
+        "grupo": "Hombres",
+        "estudiantes": 243,
+        "abandono_real_pct": 46.50205761316872,
+        "recall": 0.8672566371681416,
+        "precision": 0.7716535433070866,
+        "marcados_pct": 52.2633744855967
+      }
+    ],
+    "pruebas": 7,
+    "pruebas_ok": true
+  },
+  "casos": [
+    {
+      "nivel": "regular",
+      "fila": 2315,
+      "entradas": {
+        "admision": 135.6,
+        "deudor": 0.0,
+        "matricula": 1.0,
+        "becado": 0.0,
+        "inscritas": 5.0,
+        "aprobadas": 5.0,
+        "promedio": 15.4
+      },
+      "prob_python": 0.10189756237417359,
+      "mediana_nivel": 0.10185532659191365,
+      "resumen": "Aprobó 5 de 5 materias con promedio 15,4; matrícula al día; nota de admisión 135,6.",
+      "situacion_real": "Abandonó la carrera",
+      "abandono_real": true
+    },
+    {
+      "nivel": "preventiva",
+      "fila": 3709,
+      "entradas": {
+        "admision": 124.0,
+        "deudor": 0.0,
+        "matricula": 1.0,
+        "becado": 0.0,
+        "inscritas": 5.0,
+        "aprobadas": 3.0,
+        "promedio": 12.33333333
+      },
+      "prob_python": 0.3337680324754958,
+      "mediana_nivel": 0.3337680324754958,
+      "resumen": "Aprobó 3 de 5 materias con promedio 12,3; matrícula al día; nota de admisión 124.",
+      "situacion_real": "Abandonó la carrera",
+      "abandono_real": true
+    },
+    {
+      "nivel": "prioritaria",
+      "fila": 1510,
+      "entradas": {
+        "admision": 126.7,
+        "deudor": 0.0,
+        "matricula": 0.0,
+        "becado": 0.0,
+        "inscritas": 1.0,
+        "aprobadas": 0.0,
+        "promedio": 0.0
+      },
+      "prob_python": 0.9041999219190371,
+      "mediana_nivel": 0.9041999219190371,
+      "resumen": "Aprobó 0 de 1 materia; matrícula NO al día; nota de admisión 126,7.",
+      "situacion_real": "Abandonó la carrera",
+      "abandono_real": true
+    }
+  ],
+  "huella_modelo": "17bfa1b321b2f00e",
+  "paridad": {
+    "filas": 664,
+    "diferencia_maxima": 2.220446049250313e-16,
+    "niveles_iguales": 664,
+    "pruebas": [
+      {
+        "prueba": "datos.js (lo que carga el sitio) tiene el mismo modelo que model.json",
+        "ok": true
+      },
+      {
+        "prueba": "Diferencia máxima de probabilidad en las 664 filas de prueba menor que 1e-9",
+        "ok": true,
+        "detalle": "2.22e-16"
+      },
+      {
+        "prueba": "El nivel de recomendación coincide en todas las filas de prueba",
+        "ok": true,
+        "detalle": "664 de 664"
+      },
+      {
+        "prueba": "Los 3 casos precargados dan en el sitio lo mismo que en Python",
+        "ok": true,
+        "detalle": "regular 0.101898 · preventiva 0.333768 · prioritaria 0.904200"
+      }
+    ],
+    "pruebas_ok": true,
+    "node": "v24.10.0"
+  }
+}

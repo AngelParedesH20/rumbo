@@ -1,0 +1,209 @@
+{
+  "nombre": "Rumbo: alerta temprana de abandono universitario",
+  "algoritmo": "Regresión logística (scikit-learn)",
+  "formula": "p = 1 / (1 + e^-(intercepto + Σ coeficiente_i · (x_i − media_i) / desviación_i))",
+  "intercepto": -0.9433793512070678,
+  "variables": [
+    {
+      "variable": "Admission grade",
+      "id": "admision",
+      "media": 127.13788759689923,
+      "desviacion": 14.484583332746677,
+      "coeficiente": -0.09238783764236218
+    },
+    {
+      "variable": "Debtor",
+      "id": "deudor",
+      "media": 0.11757105943152454,
+      "desviacion": 0.32209952718945967,
+      "coeficiente": 0.21666590069619976
+    },
+    {
+      "variable": "Tuition fees up to date",
+      "id": "matricula",
+      "media": 0.8827519379844961,
+      "desviacion": 0.3217156414741323,
+      "coeficiente": -0.7612045282441663
+    },
+    {
+      "variable": "Scholarship holder",
+      "id": "becado",
+      "media": 0.25193798449612403,
+      "desviacion": 0.43412583021994305,
+      "coeficiente": -0.3845406909691569
+    },
+    {
+      "variable": "Curricular units 1st sem (enrolled)",
+      "id": "inscritas",
+      "media": 6.250322997416021,
+      "desviacion": 2.440572728789265,
+      "coeficiente": 1.1715322456603359
+    },
+    {
+      "variable": "Curricular units 1st sem (approved)",
+      "id": "aprobadas",
+      "media": 4.6773255813953485,
+      "desviacion": 3.058677253744757,
+      "coeficiente": -1.9212732663990844
+    },
+    {
+      "variable": "Curricular units 1st sem (grade)",
+      "id": "promedio",
+      "media": 10.592782059108528,
+      "desviacion": 4.8907427980762535,
+      "coeficiente": -0.246969162717181
+    }
+  ],
+  "umbrales": {
+    "u1": 0.27,
+    "u2": 0.5
+  },
+  "niveles": [
+    {
+      "id": "regular",
+      "nombre": "Seguimiento regular",
+      "riesgo": "Riesgo bajo",
+      "desde": 0,
+      "hasta": 0.27
+    },
+    {
+      "id": "preventiva",
+      "nombre": "Tutoría preventiva",
+      "riesgo": "Riesgo medio",
+      "desde": 0.27,
+      "hasta": 0.5
+    },
+    {
+      "id": "prioritaria",
+      "nombre": "Intervención prioritaria",
+      "riesgo": "Riesgo alto",
+      "desde": 0.5,
+      "hasta": 1
+    }
+  ],
+  "formulario": [
+    {
+      "id": "inscritas",
+      "etiqueta": "Materias inscritas en el 1.er semestre",
+      "tipo": "numero",
+      "min": 0,
+      "max": 26,
+      "paso": 1,
+      "ayuda": "Cantidad de materias en que se inscribió.",
+      "grupo": "Rendimiento del 1.er semestre",
+      "variable": "Curricular units 1st sem (enrolled)",
+      "rango_entrenamiento": [
+        0.0,
+        26.0
+      ],
+      "valor_inicial": 6
+    },
+    {
+      "id": "aprobadas",
+      "etiqueta": "Materias aprobadas en el 1.er semestre",
+      "tipo": "numero",
+      "min": 0,
+      "max": 26,
+      "paso": 1,
+      "ayuda": "No puede ser mayor que las inscritas.",
+      "grupo": "Rendimiento del 1.er semestre",
+      "variable": "Curricular units 1st sem (approved)",
+      "rango_entrenamiento": [
+        0.0,
+        26.0
+      ],
+      "valor_inicial": 5
+    },
+    {
+      "id": "promedio",
+      "etiqueta": "Promedio de notas del 1.er semestre",
+      "tipo": "numero",
+      "min": 0,
+      "max": 20,
+      "paso": 0.1,
+      "ayuda": "Escala de 0 a 20. En los datos es el promedio de las materias aprobadas: 0 si no aprobó ninguna.",
+      "grupo": "Rendimiento del 1.er semestre",
+      "variable": "Curricular units 1st sem (grade)",
+      "rango_entrenamiento": [
+        0.0,
+        18.0
+      ],
+      "valor_inicial": 12.3
+    },
+    {
+      "id": "matricula",
+      "etiqueta": "¿Tiene la matrícula al día?",
+      "tipo": "binario",
+      "opciones": [
+        "No",
+        "Sí"
+      ],
+      "ayuda": "Pagos de matrícula al día.",
+      "grupo": "Situación económica",
+      "variable": "Tuition fees up to date",
+      "rango_entrenamiento": [
+        0.0,
+        1.0
+      ],
+      "valor_inicial": 1
+    },
+    {
+      "id": "deudor",
+      "etiqueta": "¿Tiene deudas con la universidad?",
+      "tipo": "binario",
+      "opciones": [
+        "No",
+        "Sí"
+      ],
+      "ayuda": "Deudor según el registro de la universidad.",
+      "grupo": "Situación económica",
+      "variable": "Debtor",
+      "rango_entrenamiento": [
+        0.0,
+        1.0
+      ],
+      "valor_inicial": 0
+    },
+    {
+      "id": "becado",
+      "etiqueta": "¿Tiene beca?",
+      "tipo": "binario",
+      "opciones": [
+        "No",
+        "Sí"
+      ],
+      "ayuda": "Estudiante con beca.",
+      "grupo": "Situación económica",
+      "variable": "Scholarship holder",
+      "rango_entrenamiento": [
+        0.0,
+        1.0
+      ],
+      "valor_inicial": 0
+    },
+    {
+      "id": "admision",
+      "etiqueta": "Nota de admisión",
+      "tipo": "numero",
+      "min": 0,
+      "max": 200,
+      "paso": 0.1,
+      "ayuda": "Nota de ingreso a la carrera, escala de 0 a 200.",
+      "grupo": "Ingreso a la carrera",
+      "variable": "Admission grade",
+      "rango_entrenamiento": [
+        95.0,
+        190.0
+      ],
+      "valor_inicial": 126.3
+    }
+  ],
+  "parametros": {
+    "C": 1,
+    "solver": "lbfgs",
+    "max_iter": 1000,
+    "random_state": 42,
+    "class_weight": null
+  },
+  "huella": "17bfa1b321b2f00e"
+}

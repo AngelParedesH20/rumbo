@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rumbo: alerta temprana de abandono universitario</title>
+  <meta name="description" content="Modelo de machine learning que estima, al cierre del primer semestre, el riesgo de que un estudiante abandone la carrera y recomienda una acción de tutoría. Proyecto CRISP-ML(Q).">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Ir al contenido</a>
+
+  <header class="barra">
+    <div class="barra-in">
+      <a class="marca" href="#inicio" aria-label="Rumbo, inicio">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M15.8 8.2 13.2 13.2 8.2 15.8 10.8 10.8Z" fill="currentColor"/></svg>
+        Rumbo
+      </a>
+      <nav aria-label="Secciones">
+        <ul class="menu">
+          <li><a href="#fase1"><span>1</span> Datos</a></li>
+          <li><a href="#fase2"><span>2</span> Preparación</a></li>
+          <li><a href="#fase3"><span>3</span> Modelo</a></li>
+          <li><a href="#fase4"><span>4</span> Evaluación</a></li>
+          <li><a href="#probar" class="destacado"><span>5</span> Probar el modelo</a></li>
+          <li><a href="#fase6"><span>6</span> Monitoreo</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido">
+
+    <!-- ============================== INICIO ============================== -->
+    <section id="inicio" class="portada">
+      <div class="envoltura">
+        <p class="sobretitulo">Tecnologías Emergentes I · Unidad 4 · Proyecto final con CRISP-ML(Q)</p>
+        <h1>Rumbo: alerta temprana de abandono universitario</h1>
+        <p class="necesidad">Detectamos <strong>al cierre del primer semestre</strong> a los estudiantes con riesgo de abandonar la carrera, para que la universidad les dé tutoría <strong>a tiempo</strong>.</p>
+        <p class="integrantes" id="integrantes"></p>
+        <div class="cifras" role="list">
+          <div class="cifra" role="listitem"><span class="valor" data-dato="fase1.filas" data-fmt="num"></span><span class="rotulo">estudiantes reales en los datos</span></div>
+          <div class="cifra" role="listitem"><span class="valor" data-dato="fase1.objetivo_binario.abandono_1.pct" data-fmt="p1"></span><span class="rotulo">abandonó la carrera</span></div>
+          <div class="cifra" role="listitem"><span class="valor" data-dato="fase4.modelo.recall" data-fmt="pct"></span><span class="rotulo">de los abandonos detectados a tiempo (prueba)</span></div>
+          <div class="cifra ok" role="listitem"><span class="valor">Cumple</span><span class="rotulo">el criterio de éxito fijado antes de entrenar</span></div>
+        </div>
+        <div class="acciones-portada">
+          <a class="boton" href="#probar">Probar el modelo</a>
+          <a class="boton secundario" href="#fase1">Ver las 6 fases</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== FASE 1 ============================== -->
+    <section id="fase1" class="fase">
+      <div class="envoltura">
+        <header class="fase-cab">
+          <span class="fase-num">Fase 1</span>
+          <h2>Comprensión del problema y de los datos</h2>
+        </header>
+
+        <div class="dos-col">
+          <div>
+            <h3>La decisión que apoyamos</h3>
+            <p>Al cierre del 1.er semestre, la unidad de tutoría o bienestar estudiantil decide <strong>a qué estudiantes asignar tutoría y con qué prioridad</strong>. Rumbo estima la probabilidad de que cada estudiante abandone la carrera y la traduce en una de tres acciones.</p>
+            <h3>Criterio de éxito (fijado antes de entrenar)</h3>
+            <p>Fijado por escrito el 08/12/2026 a las 21:54, antes de dividir los datos. El modelo cumple si, en el conjunto de prueba:</p>
+            <ol class="criterio">
+              <li>detecta <strong>al menos el 75 %</strong> de los estudiantes que abandonan (recall ≥ 0,75), <strong>y</strong></li>
+              <li>su F1 es <strong>mayor que el de una regla simple</strong>: "en riesgo si aprobó menos de la mitad de las materias inscritas".</li>
+            </ol>
+            <p class="nota">¿Por qué no la exactitud? Porque el <span data-dato="fase1.objetivo_binario.no_abandono_0.pct" data-fmt="p1"></span> no abandona: un modelo que dijera "nadie abandona" acertaría en ese porcentaje sin ayudar a nadie. El error más costoso es <strong>no detectar</strong> a quien sí abandona.</p>
+          </div>
+          <div>
+            <h3>Los datos</h3>
+            <dl class="ficha">
+              <dt>Conjunto</dt><dd><a href="https://archive.ics.uci.edu/dataset/697/predict+students+dropout+and+academic+success" target="_blank" rel="noopener">Predict Students' Dropout and Academic Success</a> (UCI, id 697)</dd>
+              <dt>Origen</dt><dd>Instituto Politécnico de Portalegre, Portugal (Realinho y otros, 2021)</dd>
+              <dt>Licencia</dt><dd>CC BY 4.0</dd>
+              <dt>Tamaño</dt><dd><span data-dato="fase1.filas" data-fmt="num"></span> estudiantes (filas) y <span data-dato="fase1.columnas"></span> columnas: 36 variables y el objetivo</dd>
+              <dt>Objetivo</dt><dd>Situación al terminar la duración normal de la carrera: abandonó, siguió inscrito o se graduó</dd>
+              <dt>Para la decisión</dt><dd><strong>Abandono = 1</strong>; siguió inscrito o se graduó = 0</dd>
+            </dl>
+          </div>
+        </div>
+
+        <figure class="figura">
+          <img src="assets/figs/fase1_distribucion_clases.png" alt="Gráfico de barras: abandonó 1.421 (32,1 %), siguió inscrito 794 (17,9 %), se graduó 2.209 (49,9 %)." loading="lazy">
+          <figcaption>Situación final de los estudiantes. Uno de cada tres abandonó: las clases están desbalanceadas.</figcaption>
+        </figure>
+
+        <h3>Tabla de variables</h3>
+        <p>De las 36 variables quedaron <strong><span data-dato="fase1.n_candidatas"></span> candidatas</strong> y se excluyeron <strong><span data-dato="fase1.n_excluidas"></span></strong> por diseño, sin mirar resultados: las del 2.º semestre (aún no existen al decidir), los atributos sensibles (género, edad, nacionalidad, estado civil, familia, salud), los indicadores económicos del país y los códigos propios del sistema portugués.</p>
+        <details class="desplegable">
+          <summary>Ver el significado y el uso de las 37 columnas</summary>
+          <div class="tabla-scroll"><table class="tabla" id="tabla-variables"></table></div>
+        </details>
+
+        <div class="qc"><strong>Control de calidad</strong> <span class="qc-pruebas" data-pruebas="fase1"></span>
+          <p>Se verificó que el archivo coincide con la ficha de UCI (<span data-dato="fase1.filas" data-fmt="num"></span> estudiantes, <span data-dato="fase1.columnas"></span> columnas, sin faltantes ni duplicados) y que contiene, al cierre del 1.er semestre, la información académica y económica necesaria para decidir a quién asignar tutoría.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== FASE 2 ============================== -->
+    <section id="fase2" class="fase alterna">
+      <div class="envoltura">
+        <header class="fase-cab">
+          <span class="fase-num">Fase 2</span>
+          <h2>Preparación de los datos</h2>
+        </header>
+        <p>Las reglas se escribieron <strong>antes de calcular</strong> cualquier relación entre las variables y el abandono, y todo se decidió <strong>solo con la partición de entrenamiento</strong>.</p>
+
+        <ul class="transformaciones">
+          <li><strong>Objetivo binario.</strong> Abandonó = 1; siguió inscrito o se graduó = 0. La decisión es intervenir o no, y al decidir no se sabe quién seguirá inscrito.</li>
+          <li><strong>Partición 70 / 15 / 15, estratificada y con semilla 42.</strong> Entrenamiento para ajustar, validación para elegir y prueba solo para la evaluación final. Es aleatoria porque el archivo no tiene fecha para ordenarlo en el tiempo.</li>
+          <li><strong>Revisión de fuga.</strong> Se revisaron las variables de pago: si anunciaban el abandono casi con certeza (≥ 95 %), se excluían.</li>
+          <li><strong>Selección de variables.</strong> Se conservan las que separan a quienes abandonan (capacidad ≥ 0,55), sin duplicados (|r| ≥ 0,80) y con un máximo de 10.</li>
+          <li><strong>Faltantes.</strong> No hay ninguno, así que no se imputa nada.</li>
+          <li><strong>Codificación.</strong> Todas las variables ya son números (conteos, notas o sí/no): no hace falta codificar.</li>
+          <li><strong>Escalado.</strong> Media 0 y desviación 1, calculadas solo con entrenamiento, porque la regresión logística con regularización depende de la escala.</li>
+        </ul>
+
+        <div class="dos-col">
+          <div>
+            <h3>Partición</h3>
+            <div class="tabla-scroll"><table class="tabla" id="tabla-particion"></table></div>
+            <h3>Revisión de fuga</h3>
+            <div class="tabla-scroll"><table class="tabla" id="tabla-fuga"></table></div>
+            <p class="nota"><strong>Limitación que declaramos:</strong> la ficha no indica cuándo se registró el estado de pago. Parte de la señal de "matrícula al día" podría ser consecuencia del abandono. Está por debajo del límite fijado y se conserva según la regla.</p>
+          </div>
+          <div>
+            <h3>Las 7 variables finales = los 7 campos del formulario</h3>
+            <ol class="finales" id="lista-finales"></ol>
+          </div>
+        </div>
+
+        <figure class="figura">
+          <img src="assets/figs/fase2_seleccion_variables.png" alt="Capacidad de separar de cada una de las 13 candidatas; 7 superan el umbral de 0,55." loading="lazy">
+          <figcaption>Capacidad de separar de cada candidata (0,5 = nada; 1 = perfecto), calculada solo con entrenamiento.</figcaption>
+        </figure>
+
+        <div class="qc"><strong>Control de calidad</strong> <span class="qc-pruebas" data-pruebas="fase2"></span>
+          <p>No quedan faltantes y <strong>la variable objetivo no se usa como entrada</strong>, ni tampoco variables del 2.º semestre ni atributos sensibles. Las tres particiones no comparten estudiantes y tienen la misma proporción de abandono (<span data-dato="fase4.abandono_real_pct" data-fmt="p1"></span>).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== FASE 3 ============================== -->
+    <section id="fase3" class="fase">
+      <div class="envoltura">
+        <header class="fase-cab">
+          <span class="fase-num">Fase 3</span>
+          <h2>Modelado</h2>
+        </header>
+        <div class="dos-col">
+          <div>
+            <h3>Algoritmo: regresión logística</h3>
+            <ul class="puntos">
+              <li><strong>Da una probabilidad</strong>, que es lo que necesita la recomendación por niveles.</li>
+              <li><strong>Es interpretable:</strong> cada variable tiene un peso con signo. Por ejemplo, más materias aprobadas bajan el riesgo.</li>
+              <li><strong>Es liviano:</strong> el modelo completo son 22 números (7 pesos, el intercepto y la media y desviación de cada variable). El navegador lo calcula sin servidor.</li>
+              <li>El desbalance se maneja eligiendo el umbral con validación, <strong>sin pesos por clase</strong>, para que la probabilidad sea real.</li>
+            </ul>
+            <h3>Parámetros principales</h3>
+            <div class="tabla-scroll"><table class="tabla" id="tabla-parametros"></table></div>
+          </div>
+          <div>
+            <h3>Peso de cada variable</h3>
+            <p class="nota">Coeficiente de cada variable escalada: hacia la derecha sube el riesgo y hacia la izquierda lo baja. "Inscritas" sube el riesgo porque se lee junto con "aprobadas": con las mismas aprobadas, más inscritas significa más materias sin aprobar.</p>
+            <div id="coeficientes" class="coefs"></div>
+            <h3>Comparación en validación</h3>
+            <div class="tabla-scroll"><table class="tabla" id="tabla-validacion"></table></div>
+          </div>
+        </div>
+        <figure class="figura">
+          <img src="assets/figs/fase3_umbral.png" alt="Recall y F1 en validación según el umbral; u1 = 0,27 y u2 = 0,50." loading="lazy">
+          <figcaption><strong>u₁</strong> es el umbral de mayor F1 entre los que detectan al menos el 80 % de los abandonos en validación, con margen sobre el 75 % del criterio. <strong>u₂ = 0,50</strong> es donde abandonar pasa a ser más probable que seguir.</figcaption>
+        </figure>
+        <div class="qc"><strong>Control de calidad</strong> <span class="qc-pruebas" data-pruebas="fase3"></span>
+          <p>Se fijó la semilla (<code>random_state = 42</code>) en la partición y en el entrenamiento: entrenar dos veces da exactamente los mismos coeficientes. <code>C</code> y los umbrales se eligieron con validación, sin tocar la prueba.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== FASE 4 ============================== -->
+    <section id="fase4" class="fase alterna">
+      <div class="envoltura">
+        <header class="fase-cab">
+          <span class="fase-num">Fase 4</span>
+          <h2>Evaluación</h2>
+        </header>
+        <p>Una sola evaluación, con los <span data-dato="fase4.estudiantes_prueba"></span> estudiantes de prueba que el modelo nunca vio. Después de ver este resultado no se cambió nada.</p>
+
+        <div class="resultado-principal">
+          <div class="metrica-grande">
+            <span class="rotulo">Métrica principal: recall de Abandono</span>
+            <span class="valor" data-dato="fase4.modelo.recall" data-fmt="d3"></span>
+            <span class="detalle">Detecta <strong><span data-dato="fase4.modelo.vp"></span> de <span id="total-abandonos"></span></strong> estudiantes que abandonaron</span>
+          </div>
+          <ul class="checklist" id="criterio"></ul>
+        </div>
+
+        <div class="dos-col">
+          <div>
+            <h3>Matriz de confusión (corte u₁)</h3>
+            <div id="matriz" class="matriz"></div>
+            <p class="nota">"Lo envía a intervención" significa probabilidad ≥ u₁ (tutoría preventiva o intervención prioritaria). El error más caro es la casilla roja: abandonó y no lo enviamos a ninguna intervención.</p>
+          </div>
+          <div>
+            <h3>Modelo frente a la regla simple</h3>
+            <div class="tabla-scroll"><table class="tabla" id="tabla-comparacion"></table></div>
+          </div>
+        </div>
+
+        <figure class="figura">
+          <img src="assets/figs/fase4_niveles.png" alt="Abandono real por nivel en prueba: seguimiento regular 8 %, tutoría preventiva 48,4 %, intervención prioritaria 83,9 %." loading="lazy">
+          <figcaption>Los niveles ordenan bien el riesgo: a mayor nivel, mucho mayor abandono real.</figcaption>
+        </figure>
+
+        <div class="qc"><strong>Control de calidad</strong> <span class="qc-pruebas" data-pruebas="fase4"></span>
+          <p>Se evaluó con datos <strong>no usados en el entrenamiento</strong> (partición de prueba), una sola vez, con el modelo y los umbrales congelados antes. La matriz de confusión suma los <span data-dato="fase4.estudiantes_prueba"></span> estudiantes, y el recall y la precisión calculados a mano coinciden con scikit-learn.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== FASE 5: PROBAR ============================== -->
+    <section id="probar" class="fase probar">
+      <div class="envoltura">
+        <header class="fase-cab">
+          <span class="fase-num">Fase 5</span>
+          <h2>Probar el modelo</h2>
+        </header>
+        <p>Ingresa los datos de un estudiante al cierre de su 1.er semestre o carga uno de los casos reales de prueba. El cálculo ocurre en tu navegador con el mismo modelo que se entrenó en Python.</p>
+
+        <div class="experimento">
+          <form id="formulario" class="formulario" novalidate>
+            <div id="campos"></div>
+            <div id="avisos" class="avisos" aria-live="polite"></div>
+            <div class="form-acciones">
+              <button type="submit" class="boton">Calcular riesgo</button>
+              <button type="button" class="boton secundario" id="restablecer">Valores típicos</button>
+            </div>
+          </form>
+
+          <div class="respuesta" id="respuesta" aria-live="polite">
+            <p class="respuesta-vacia">Completa el formulario y pulsa <strong>Calcular riesgo</strong>.</p>
+          </div>
+        </div>
+
+        <h3 class="casos-titulo">Casos de prueba precargados</h3>
+        <p class="nota">Son 3 estudiantes reales de la partición de prueba, uno por nivel, elegidos con una regla fijada <strong>antes</strong> de ver los resultados: en cada nivel, el más cercano a la mediana. La regla no miró si el modelo acertó.</p>
+        <div class="casos" id="casos"></div>
+
+        <div class="qc"><strong>Control de calidad</strong> <span class="qc-pruebas" id="qc-paridad"></span>
+          <p><strong>Los casos de prueba dan en el sitio el mismo resultado que en Python.</strong> El script <code>verify.mjs</code> usa este mismo <code>predict.js</code> con las <span data-dato="paridad.filas"></span> filas de prueba: la diferencia máxima de probabilidad es <span id="dif-max"></span> y el nivel coincide en <span data-dato="paridad.niveles_iguales"></span> de <span data-dato="paridad.filas"></span>. Cada caso precargado muestra las dos cifras.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== FASE 6 ============================== -->
+    <section id="fase6" class="fase alterna">
+      <div class="envoltura">
+        <header class="fase-cab">
+          <span class="fase-num">Fase 6</span>
+          <h2>Monitoreo y mantenimiento</h2>
+        </header>
+        <div class="dos-col">
+          <div>
+            <h3>Qué podría cambiar en los datos</h3>
+            <ul class="puntos">
+              <li><strong>Otra universidad u otro país.</strong> Los datos son de Portugal. Para usarlo en Bolivia hay que reentrenarlo con datos locales y volver a evaluarlo.</li>
+              <li><strong>Cambios académicos:</strong> nuevos planes de estudio, modalidad virtual o cambios en la forma de calificar.</li>
+              <li><strong>Cambios económicos:</strong> nuevas becas, aranceles o una crisis, que mueven "matrícula al día", "deudor" y "becado".</li>
+            </ul>
+            <h3>Riesgo ético o de mal uso</h3>
+            <p>Usar la probabilidad para <strong>etiquetar, sancionar o negar becas o admisión</strong>, en vez de para apoyar, y el efecto de profecía autocumplida. <strong>Mitigación:</strong> el modelo solo prioriza apoyo, siempre decide una persona (tutor o bienestar), no usa atributos sensibles y su resultado no se comunica como una etiqueta al estudiante.</p>
+          </div>
+          <div>
+            <h3>Indicadores que se vigilan</h3>
+            <div class="tabla-scroll"><table class="tabla" id="tabla-monitoreo"></table></div>
+            <h3>Revisión de equidad (prueba)</h3>
+            <p class="nota">El modelo no usa el género. Se usó solo para revisar si se equivoca más con un grupo:</p>
+            <div class="tabla-scroll"><table class="tabla" id="tabla-equidad"></table></div>
+          </div>
+        </div>
+        <div class="qc"><strong>Control de calidad</strong>
+          <p>Se definió el indicador a vigilar y el valor a partir del cual se reentrena: <strong>si el recall medido con una nueva cohorte baja de 0,75</strong>, se reentrena. Como alerta temprana, cada semestre se revisa el modelo si el porcentaje de estudiantes enviados a intervención se aleja más de 10 puntos del <span data-dato="fase4.modelo.marcados_pct" data-fmt="p1"></span> de la prueba.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="envoltura">
+      <p><strong>Rumbo</strong> · Proyecto final de Tecnologías Emergentes I (Unidad 4), metodología CRISP-ML(Q).</p>
+      <p>Datos: Realinho, V., Vieira Martins, M., Machado, J. y Baptista, L. (2021). <em>Predict Students' Dropout and Academic Success</em>. UCI Machine Learning Repository. <a href="https://doi.org/10.24432/C5MC89" target="_blank" rel="noopener">doi:10.24432/C5MC89</a>. Licencia CC BY 4.0.</p>
+      <p class="nota">Herramienta académica de apoyo a la tutoría: no reemplaza el criterio de una persona. Modelo <span data-dato="huella_modelo"></span>.</p>
+    </div>
+  </footer>
+
+  <script src="assets/datos.js"></script>
+  <script src="predict.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
