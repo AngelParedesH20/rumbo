@@ -5,6 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Rumbo: alerta temprana de abandono universitario</title>
   <meta name="description" content="Modelo de machine learning que estima, al cierre del primer semestre, el riesgo de que un estudiante abandone la carrera y recomienda una acción de tutoría. Proyecto CRISP-ML(Q).">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- La fuente no bloquea la carga: sin internet, el sitio usa la tipografía del sistema. -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -33,20 +37,29 @@
 
     <!-- ============================== INICIO ============================== -->
     <section id="inicio" class="portada">
+      <div class="envoltura portada-grid">
+        <div class="portada-texto">
+          <p class="sobretitulo">Tecnologías Emergentes I · Unidad 4 · Proyecto final con CRISP-ML(Q)</p>
+          <h1>Rumbo: <span>alerta temprana de abandono universitario</span></h1>
+          <p class="necesidad">Detectamos <strong>al cierre del primer semestre</strong> a los estudiantes con riesgo de abandonar la carrera, para que la universidad les dé tutoría <strong>a tiempo</strong>.</p>
+          <p class="integrantes" id="integrantes"></p>
+          <div class="acciones-portada">
+            <a class="boton flecha" href="#probar">Probar el modelo</a>
+            <a class="boton secundario" href="#fase1">Ver las 6 fases</a>
+          </div>
+        </div>
+        <aside class="decision" aria-labelledby="decision-titulo">
+          <p class="decision-titulo" id="decision-titulo">De la probabilidad a la acción</p>
+          <ol class="decision-niveles" id="decision-niveles"></ol>
+          <p class="decision-pie">Porcentajes sobre los <span data-dato="fase4.estudiantes_prueba"></span> estudiantes de prueba, que el modelo nunca vio.</p>
+        </aside>
+      </div>
       <div class="envoltura">
-        <p class="sobretitulo">Tecnologías Emergentes I · Unidad 4 · Proyecto final con CRISP-ML(Q)</p>
-        <h1>Rumbo: alerta temprana de abandono universitario</h1>
-        <p class="necesidad">Detectamos <strong>al cierre del primer semestre</strong> a los estudiantes con riesgo de abandonar la carrera, para que la universidad les dé tutoría <strong>a tiempo</strong>.</p>
-        <p class="integrantes" id="integrantes"></p>
         <div class="cifras" role="list">
           <div class="cifra" role="listitem"><span class="valor" data-dato="fase1.filas" data-fmt="num"></span><span class="rotulo">estudiantes reales en los datos</span></div>
           <div class="cifra" role="listitem"><span class="valor" data-dato="fase1.objetivo_binario.abandono_1.pct" data-fmt="p1"></span><span class="rotulo">abandonó la carrera</span></div>
           <div class="cifra" role="listitem"><span class="valor" data-dato="fase4.modelo.recall" data-fmt="pct"></span><span class="rotulo">de los abandonos detectados a tiempo (prueba)</span></div>
           <div class="cifra ok" role="listitem"><span class="valor">Cumple</span><span class="rotulo">el criterio de éxito fijado antes de entrenar</span></div>
-        </div>
-        <div class="acciones-portada">
-          <a class="boton" href="#probar">Probar el modelo</a>
-          <a class="boton secundario" href="#fase1">Ver las 6 fases</a>
         </div>
       </div>
     </section>
@@ -235,16 +248,35 @@
 
         <div class="experimento">
           <form id="formulario" class="formulario" novalidate>
+            <div class="form-cabeza">
+              <p class="form-titulo">Cargar un caso real de prueba</p>
+              <div class="selector-casos" id="selector-casos" role="group" aria-label="Cargar un caso real de prueba"></div>
+            </div>
             <div id="campos"></div>
-            <div id="avisos" class="avisos" aria-live="polite"></div>
+            <p id="avisos" class="avisos sr-only" aria-live="polite"></p>
             <div class="form-acciones">
               <button type="submit" class="boton">Calcular riesgo</button>
               <button type="button" class="boton secundario" id="restablecer">Valores típicos</button>
+              <span class="estado-caso" id="estado-caso"></span>
             </div>
+            <a class="resp-mini" id="resp-mini" href="#respuesta"><span class="resp-mini-prob">—</span><span class="resp-mini-nivel"></span></a>
           </form>
 
-          <div class="respuesta" id="respuesta" aria-live="polite">
-            <p class="respuesta-vacia">Completa el formulario y pulsa <strong>Calcular riesgo</strong>.</p>
+          <div class="respuesta" id="respuesta">
+            <p class="respuesta-error" id="resp-error" hidden>Corrige los datos marcados para calcular el riesgo.</p>
+            <div class="resp-cuerpo">
+              <p class="resp-rotulo">Probabilidad de abandono</p>
+              <p class="resp-prob" aria-hidden="true"><span id="resp-num">—</span> %</p>
+              <p class="resp-delta" id="resp-delta" aria-hidden="true"></p>
+              <p class="sr-only" id="resp-anuncio" aria-live="polite"></p>
+              <div class="medidor" id="medidor" aria-hidden="true"></div>
+              <p class="nivel-chip" id="resp-nivel"></p>
+              <h4>Recomendación</h4>
+              <ul class="acciones" id="resp-acciones"></ul>
+              <h4>Lo que más pesó en este resultado</h4>
+              <ul class="factores" id="resp-factores"></ul>
+              <p class="nota">Estimación con datos de una universidad de Portugal. Apoya la decisión de un tutor; no la reemplaza.</p>
+            </div>
           </div>
         </div>
 
